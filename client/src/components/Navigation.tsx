@@ -53,15 +53,24 @@ export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
                 <>
                   <button
                     onClick={handleGetStarted}
-                    className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium"
+                    className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
                   >
-                    Get Started
+                    <i className="fas fa-rocket"></i>
+                    <span>Get Started</span>
                   </button>
-                  <button className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium">
-                    Login
+                  <button 
+                    onClick={() => onNavigate('academy')}
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium flex items-center space-x-2"
+                  >
+                    <i className="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
                   </button>
-                  <button className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium">
-                    Sign Up
+                  <button 
+                    onClick={() => onNavigate('academy')}
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium flex items-center space-x-2"
+                  >
+                    <i className="fas fa-user-plus"></i>
+                    <span>Sign Up</span>
                   </button>
                 </>
               )}

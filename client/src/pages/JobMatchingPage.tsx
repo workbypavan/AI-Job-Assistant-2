@@ -314,9 +314,10 @@ export const JobMatchingPage = ({ onNavigate }: JobMatchingPageProps) => {
               <p className="text-sm mb-3">Would you like to check other jobs using new filters?</p>
               <button 
                 onClick={handleStartFilters}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors flex items-center space-x-2"
               >
-                🛠 Use Filters
+                <i className="fas fa-filter"></i>
+                <span>Use Filters</span>
               </button>
             </div>
 

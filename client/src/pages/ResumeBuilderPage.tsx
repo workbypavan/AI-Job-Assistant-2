@@ -141,75 +141,150 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
       case 'extracted':
         return (
           <div>
-            <div className="flex justify-between items-center mb-6">
+            <div className="text-center mb-6">
               <h3 className="text-xl font-semibold">Review Extracted Data</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">These details were extracted from your resume. You can edit if needed.</p>
             </div>
             
             <div className="grid lg:grid-cols-2 gap-8">
-              {/* Left: Form */}
+              {/* Left: Extracted Data Form */}
               <div className="bg-white dark:bg-gray-800 rounded-lg p-6 space-y-6">
                 <h4 className="text-lg font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Personal Details</h4>
                 
                 <div className="grid grid-cols-2 gap-4">
-                  <input 
-                    type="text" 
-                    defaultValue={mockUserData.name}
-                    className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                  />
-                  <input 
-                    type="email" 
-                    defaultValue={mockUserData.email}
-                    className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                  />
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Name</label>
+                    <input 
+                      type="text" 
+                      defaultValue={mockUserData.name}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Email</label>
+                    <input 
+                      type="email" 
+                      defaultValue={mockUserData.email}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                    />
+                  </div>
                 </div>
-                <input 
-                  type="tel" 
-                  defaultValue={mockUserData.phone}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                />
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Phone</label>
+                    <input 
+                      type="tel" 
+                      defaultValue={mockUserData.phone}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">LinkedIn</label>
+                    <input 
+                      type="url" 
+                      defaultValue={mockUserData.linkedin}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                    />
+                  </div>
+                </div>
                 
                 <div>
-                  <h5 className="font-medium mb-2">Professional Summary</h5>
-                  <textarea 
-                    rows={3}
-                    defaultValue={mockUserData.summary}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                  />
+                  <h5 className="font-medium mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">Education</h5>
+                  <div className="space-y-3">
+                    {mockUserData.education.map((edu, index) => (
+                      <div key={index} className="bg-gray-50 dark:bg-gray-700 rounded p-3">
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div>
+                            <span className="font-medium">{edu.degree}</span>
+                            <p className="text-gray-600 dark:text-gray-400">{edu.institute}</p>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-gray-600 dark:text-gray-400">{edu.year}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <button className="text-blue-600 dark:text-blue-400 text-sm mt-2 flex items-center">
+                    <i className="fas fa-plus mr-1"></i>Add Education
+                  </button>
+                </div>
+                
+                <div>
+                  <h5 className="font-medium mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">Experience</h5>
+                  <div className="space-y-3">
+                    {mockUserData.experience.slice(0, 2).map((exp, index) => (
+                      <div key={index} className="bg-gray-50 dark:bg-gray-700 rounded p-3">
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div>
+                            <span className="font-medium">{exp.title}</span>
+                            <p className="text-gray-600 dark:text-gray-400">{exp.company}</p>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-gray-600 dark:text-gray-400">{exp.duration}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <button className="text-blue-600 dark:text-blue-400 text-sm mt-2 flex items-center">
+                    <i className="fas fa-plus mr-1"></i>Add Experience
+                  </button>
                 </div>
                 
                 <button 
                   onClick={handleEnhance}
                   className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
                 >
-                  Enhance Resume
+                  <i className="fas fa-magic mr-2"></i>Enhance Resume
                 </button>
               </div>
               
-              {/* Right: Preview */}
+              {/* Right: A4 Preview */}
               <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
-                <h4 className="text-lg font-semibold mb-4 text-center">Resume Preview</h4>
+                <h4 className="text-lg font-semibold mb-4 text-center">{mockUserData.name}</h4>
                 <div className="bg-white border border-gray-300 rounded-lg p-6 shadow-lg a4-preview">
-                  <div className="text-center border-b border-gray-200 pb-4 mb-4">
-                    <h1 className="text-2xl font-bold text-gray-900">{mockUserData.name}</h1>
-                    <p className="text-gray-600">{mockUserData.email} | {mockUserData.phone}</p>
-                    <p className="text-gray-600">{mockUserData.linkedin}</p>
+                  <div className="text-center border-b border-gray-200 pb-3 mb-4">
+                    <h1 className="text-xl font-bold text-gray-900">{mockUserData.name}</h1>
+                    <p className="text-gray-600 text-sm">{mockUserData.email}</p>
+                    <p className="text-gray-600 text-sm">{mockUserData.phone} | {mockUserData.linkedin}</p>
                   </div>
                   
-                  <div className="space-y-4 text-sm">
+                  <div className="space-y-3 text-xs">
                     <div>
-                      <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">PROFESSIONAL SUMMARY</h2>
-                      <p className="text-gray-700 leading-relaxed">{mockUserData.summary}</p>
+                      <h2 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">PROFESSIONAL SUMMARY</h2>
+                      <p className="text-gray-700 leading-relaxed">{mockUserData.summary.substring(0, 200)}...</p>
                     </div>
                     
                     <div>
-                      <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">CORE COMPETENCIES</h2>
-                      <div className="flex flex-wrap gap-1">
-                        {mockUserData.skills.map((skill, index) => (
-                          <span key={index} className="text-gray-700">
-                            {skill}{index < mockUserData.skills.length - 1 ? ' • ' : ''}
-                          </span>
-                        ))}
+                      <h2 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">PROFESSIONAL EXPERIENCE</h2>
+                      <div className="space-y-2">
+                        <div>
+                          <p className="font-medium text-gray-900">Technical Intern</p>
+                          <p className="text-gray-600">Airports Authority of India • May - June 2024</p>
+                          <p className="text-gray-700 text-xs">Gained operational exposure to airport systems...</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h2 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">EDUCATION</h2>
+                      <div>
+                        <p className="font-medium text-gray-900">B.Tech in Electronics & Communication Engineering</p>
+                        <p className="text-gray-600">Gandhi Institute of Technology & Management - Visakhapatnam • 2021-2025</p>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h2 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-1 mb-2">CORE COMPETENCIES</h2>
+                      <div className="grid grid-cols-3 gap-1 text-xs">
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">Data Analysis</span>
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">Digital Marketing</span>
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">Python</span>
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">MS Excel</span>
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">Google Sheets</span>
+                        <span className="bg-blue-50 text-blue-800 px-2 py-1 rounded">PowerPoint</span>
                       </div>
                     </div>
                   </div>
@@ -340,26 +415,41 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
             <div className="space-y-2">
               <button 
                 onClick={() => handleOptionSelect('scratch')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
               >
-                <div className="font-medium">1. Start from Scratch</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
+                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mt-1">
+                  <i className="fas fa-edit text-blue-600 dark:text-blue-400 text-sm"></i>
+                </div>
+                <div>
+                  <div className="font-medium">1. Start from Scratch</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
+                </div>
               </button>
               
               <button 
                 onClick={() => handleOptionSelect('upload')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
               >
-                <div className="font-medium">2. Upload and Enhance Existing Resume</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
+                <div className="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mt-1">
+                  <i className="fas fa-upload text-green-600 dark:text-green-400 text-sm"></i>
+                </div>
+                <div>
+                  <div className="font-medium">2. Upload and Enhance Existing Resume</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
+                </div>
               </button>
               
               <button 
                 onClick={() => handleOptionSelect('jd')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
               >
-                <div className="font-medium">3. JD-based Resume Builder</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
+                <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mt-1">
+                  <i className="fas fa-bullseye text-purple-600 dark:text-purple-400 text-sm"></i>
+                </div>
+                <div>
+                  <div className="font-medium">3. JD-based Resume Builder</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
+                </div>
               </button>
             </div>
 

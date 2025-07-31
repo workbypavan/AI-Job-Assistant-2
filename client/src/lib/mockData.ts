@@ -5,19 +5,31 @@ export const mockUserData: UserData = {
   email: "npavanvskp@gmail.com",
   phone: "+91 9515223564",
   linkedin: "www.linkedin.com/in/nallapavan",
-  summary: "An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills.",
+  summary: "An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills. Demonstrated leadership and adaptability through various positions of responsibility, showcasing a proactive approach, team collaboration, and a willingness to take on new challenges beyond my core field.",
   experience: [
     {
       company: "Airports Authority of India",
-      title: "Technical Intern",
-      duration: "May 2024 - June 2024",
-      description: "Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS workflows."
+      title: "Intern",
+      duration: "May - June 2024",
+      description: "Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS (Communication, Navigation, and Surveillance) systems, including DVOR and ILS. Observed and documented standard aviation procedures and safety technologies such as X-ray baggage screening, CCTV surveillance, and biometric access control, building an understanding of compliance-driven workflows."
     },
     {
       company: "IEEE APS Society",
       title: "Treasurer", 
       duration: "Aug 2024 - April 2025",
-      description: "Managed a budget of ₹20,000+ for university-level events; improved allocation transparency and reduced operational waste by 15%."
+      description: "Managed a budget of ₹20,000+ for university-level events; improved allocation transparency and reduced operational waste by 15%. Streamlined reporting processes and ensured financial accuracy using Google Sheets and MS Excel."
+    },
+    {
+      company: "IEEE",
+      title: "Creative Arts Co Lead",
+      duration: "Aug 2023 to Aug 2024",
+      description: "Directed design and setup for 10+ university exhibitions, driving 40% higher student participation. Collaborated cross-functionally to coordinate visual materials for branding and communications."
+    },
+    {
+      company: "IEEE",
+      title: "Technical Core Member",
+      duration: "Aug 2022 to Aug 2023",
+      description: "Developed Arduino-based automation prototypes, enhancing understanding of embedded systems and electronics. Presented mini-projects and guided peers in practical troubleshooting."
     }
   ],
   education: [
@@ -25,9 +37,33 @@ export const mockUserData: UserData = {
       institute: "Gandhi Institute of Technology & Management - Visakhapatnam",
       degree: "B.Tech in Electronics & Communication Engineering",
       year: "2021-2025"
+    },
+    {
+      institute: "Tirumala Junior College",
+      degree: "Intermediate - MPC",
+      year: "2019-2021"
+    },
+    {
+      institute: "DR. KKR Gowtham",
+      degree: "10th (CBSE)",
+      year: "2018-2019"
     }
   ],
-  skills: ["Data Analysis", "Digital Marketing", "Python", "MS Excel", "Google Sheets", "PowerPoint", "SQL"]
+  skills: [
+    "Data Analysis (Excel, Google Sheets)",
+    "Data Interpretation (MS Excel, Google Sheets, Data Visualization)",
+    "PowerPoint",
+    "SQL",
+    "Report Automation",
+    "Digital Marketing (Beginner)",
+    "Financial Literacy",
+    "Cross-functional Collaboration",
+    "Analytical Thinking",
+    "Written & Verbal Communication",
+    "Customer-Centric Approach",
+    "Time Management",
+    "Presentation Skills"
+  ]
 };
 
 export const mockJobs: JobData[] = [
