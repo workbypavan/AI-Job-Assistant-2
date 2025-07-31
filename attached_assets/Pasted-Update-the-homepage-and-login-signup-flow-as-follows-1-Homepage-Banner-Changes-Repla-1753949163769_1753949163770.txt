@@ -1,0 +1,42 @@
+Update the homepage and login/signup flow as follows:
+
+1. **Homepage Banner Changes:**
+   - Replace the current main heading and subheading with this:
+     **Welcome to Ottobon**
+     "Everything at one place. AI Agents that mediate tasks, mentor careers, and manage workflows on a unified platform. Explore AI-powered solutions crafted to enhance your personal growth and professional performance."
+
+2. **Login/Signup Transition:**
+   - When the user clicks the “Get Started” button, blur the background and open a centered login/signup modal.
+   - Accept any placeholder input for Gmail and password for now.
+   - Only allow navigation to the next page after login is submitted.
+
+3. **Header Customization:**
+   - Remove the "Login" and "Sign Up" options from the header.
+   - Keep the profile icon on the top-right, and ensure that clicking it opens the sidebar **from the right**.
+   - Add a **dark mode toggle icon** beside the profile icon to switch between light/dark themes.
+
+4. **Home Page Agent Descriptions Section:**
+   - Replace the “Meet Your AI Job Assistant Team” section with the following agent overviews (without any "Get Started" or clickable CTAs):
+     - **Resume Builder Agent:** Create, enhance, and optimize your resume with AI-powered suggestions and clean layouts.
+     - **Job Matching Agent:** Discover ideal job opportunities tailored to your background using AI-driven recommendations.
+     - **Mock Interview Agent:** Practice job interviews with AI-generated questions and performance feedback.
+
+5. **Expert Guidance Section:**
+   - Add this section below the 3 main agents:
+     - Heading: **Get personalized career guidance and industry insights from AI experts**
+     - Content: **Expert App Agent** — Get AI-driven insights from industry experts to improve your job readiness and career planning.
+
+6. **Services Section (below Expert Guidance):**
+   - Heading: **Services we are providing**
+   - List these two service agents in the same style as others:
+     - **Presales Agent** — Manage client funnels and qualify leads using guided AI interactions.
+     - **Marketing Agent** — Automate content strategies and messaging with AI to boost outreach efficiency.
+
+7. **Post Login Redirection:**
+   - Once the user completes login/signup, redirect to a new **choice screen** with the message:
+     - “Welcome back, [username]! Choose where you'd like to start your journey.”
+   - Show two card options:
+     - **Academy** – Active: includes Resume Builder, Job Match, Mock Interview, Expert App.
+     - **Services** – Coming Soon: includes Presales, Resume Writing, Coaching, etc.
+   - When user clicks **Enter Academy**, continue with the resume builder agent flow.
+
