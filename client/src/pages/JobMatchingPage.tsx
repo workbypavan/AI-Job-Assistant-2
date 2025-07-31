@@ -58,41 +58,12 @@ export const JobMatchingPage = ({ onNavigate }: JobMatchingPageProps) => {
     addMessage(`✅ You applied for ${jobTitle}.`);
     
     setTimeout(() => {
-      addMessage(
-        'Want to do a quick mock interview for this role?',
-        false
-      );
-      // Add follow-up button in chat
-      setTimeout(() => {
-        const followUpDiv = document.createElement('div');
-        followUpDiv.className = 'bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4';
-        followUpDiv.innerHTML = `
-          <button onclick="window.goToMockInterview?.()" class="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm hover:bg-purple-700 transition-colors">
-            Try Mock Interview
-          </button>
-        `;
-        
-        // Add to last message container
-        const chatContainer = document.querySelector('.chat-height');
-        if (chatContainer) {
-          chatContainer.appendChild(followUpDiv);
-        }
-      }, 500);
+      addMessage('Want to do a quick mock interview for this role?');
     }, 1000);
   };
 
-  // Expose function globally for the button
-  (window as any).goToMockInterview = () => {
-    setIsLoading(true);
-    setLoadingConfig({
-      title: 'Setting up your mock interview...',
-      message: 'Preparing questions for your role'
-    });
-    
-    setTimeout(() => {
-      setIsLoading(false);
-      onNavigate('mockInterview');
-    }, 2000);
+  const handleTryMockInterview = () => {
+    onNavigate('mockInterview');
   };
 
   const sendMessage = () => {
@@ -334,6 +305,20 @@ export const JobMatchingPage = ({ onNavigate }: JobMatchingPageProps) => {
                 <p className="text-sm">{message.content}</p>
               </div>
             ))}
+
+            {/* Mock Interview Button - appears after job application */}
+            {appliedJob && (
+              <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+                <p className="text-sm mb-3">Ready to practice for your {appliedJob} interview?</p>
+                <button 
+                  onClick={handleTryMockInterview}
+                  className="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm hover:bg-purple-700 transition-colors flex items-center space-x-2"
+                >
+                  <i className="fas fa-microphone"></i>
+                  <span>Try Mock Interview</span>
+                </button>
+              </div>
+            )}
           </div>
           
           <div className="p-4 border-t border-gray-200 dark:border-gray-700">

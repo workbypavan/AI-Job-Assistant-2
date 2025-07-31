@@ -1,0 +1,108 @@
+Please extend the existing Ottobon Job Assistant web app with the following full **Mock Interview Experience**, which begins when a user completes the Job Matching flow and chooses to start a mock interview. Use React and Tailwind CSS. Simulate all functionality and use mock data.
+
+---
+
+## 1. TRANSITION TO MOCK INTERVIEW
+
+- After user applies for a job (e.g., Python Developer) in the Job Matching screen:
+  - Chat shows:
+    “✅ You applied for Python Developer.”
+    → Follow-up message:
+      “Want to do a quick mock interview for this role?”
+      → Button: [Try Mock Interview]
+
+- When user clicks:
+  - Show screen:  
+    “In your last Job Match session, you applied for the role: Python Developer.”  
+    → Ask: “Do you want to prepare for a mock interview tailored to this role?”
+
+    - If user clicks **Yes**:
+      - Show Quick Questions (reference: `Quick Questions.png`)
+        - Target Role
+        - Years of Experience
+        - Preferred Domain
+      - Button: [Submit Answers]
+
+---
+
+## 2. MOCK INTERVIEW LOADING SCREEN
+
+- After submitting quick answers:
+  - Show loading screen (reference: `mock 4.png` or `Preparing Interview.png`)
+    - Title: “Preparing Your Interview”
+    - Subtext: “Analyzing your resume and responses to tailor your interview”
+    - Progress bar animation
+    - 3 stages: Resume → Questions → Interview Preview
+
+---
+
+## 3. START INTERVIEW SCREEN
+
+- After loading is complete, show interview start screen:
+  - Left: Chat area with message:
+    “I’ll now minimize for full screen view. I’m here if you need help!”
+  - Right: Interview prompt:
+    “Tell me about a time you overcame a challenge.”
+    - Message:
+      “Interviewer is waiting for your response.”
+      - Button: [🎤 Start Hands-Free Mode]
+
+- Simulate:
+  - **AI voice saying**: “Tell me about yourself.” (play once automatically after loading)
+  - After user clicks [Start Hands-Free Mode]:
+    - Show **live transcript** (mock):  
+      “Myself Pavan. I completed my engineering in ECE. I’ve worked on a few Arduino-based projects...”
+
+- Then AI replies:  
+  “Okay nice. Can you tell more about your ECE background and projects?”
+
+  - Simulated response transcript:  
+    “In my ECE, I worked on projects involving Arduino automation and basic robotics...”
+
+- At the bottom, show [End Interview] button.
+
+---
+
+## 4. INTERVIEW FEEDBACK & SCORING
+
+- When user clicks [End Interview]:
+  - Show Feedback Page (reference: `Mock 6.png`)
+    - Summary:
+      - Overall Score (mock: e.g., 76/100)
+      - Role: Python Developer
+      - Date: today
+    - Question Feedback:
+      - Show question and user answer
+      - Show “Suggested Better Answer” below
+      - Below that, show 3 metrics with scores:
+        - Communication: 6/10
+        - Technical: 7/10
+        - Clarity: 5/10
+
+---
+
+## 5. COMPLETION WRAP-UP
+
+- After feedback, show completion summary screen:
+  - Headline: “🎉 You’re all set for your Python Developer job!”
+  - Animated checklist:
+    - ✅ Enhanced Resume
+    - ✅ Applied for Job
+    - ✅ Mock Interview Completed
+
+  - Button: [🏠 Return to Home]
+
+- On clicking → redirect to `/home` page.
+
+---
+
+## 6. ADDITIONAL NOTES
+
+- All transitions (loading, question steps, feedback) must have smooth animation
+- All chat responses should reflect what the user selects
+- Hands-Free Mode = simulated transcript with random text (no voice capture required)
+- Mock data is fine for everything: answers, transcripts, scores
+
+---
+
+Please implement this as a fully working front-end simulation on top of the existing Resume → Job Match → Mock Interview flow. Use the image layout examples as visual references only (not theme). Keep UI consistent with the app's current dark/light toggle, font, and padding.
