@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Pavan Nalla",
+    "email": "npavanvskp@gmail.com",
+    "phone": "+91 9515223564",
+    "address": "",
+    "linkedin": "www.linkedin.com/in/nallapavan",
+    "summary": "An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills. Demonstrated leadership and adaptability through various positions of responsibility, showcasing a proactive approach, team collaboration, and a willingness to take on new challenges beyond my core field.",
+    "skills": [
+      "Data Analysis (Excel, Google Sheets)",
+      "Data Interpretation (MS Excel, Google Sheets, Data Visualization)",
+      "PowerPoint",
+      "SQL",
+      "Report Automation",
+      "Digital Marketing (Beginner)",
+      "Financial Literacy (basic understanding of markets and financial principles)",
+      "Cross-functional Collaboration",
+      "Analytical Thinking",
+      "Written & Verbal Communication",
+      "Customer-Centric Approach",
+      "Time Management",
+      "Presentation Skills"
+    ],
+    "experience": [
+      {
+        "company": "Airports Authority of India",
+        "title": "Intern",
+        "duration": "May - June 2024",
+        "description": "Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS (Communication, Navigation, and Surveillance) systems, including DVOR and ILS. Observed and documented standard aviation procedures and safety technologies such as X-ray baggage screening, CCTV surveillance, and biometric access control, building an understanding of compliance-driven workflows. Analyzed the integration of communication systems within airport infrastructure to support seamless and secure operations, contributing insights for a student report on airport system efficiency."
+      },
+      {
+        "company": "IEEE APS Society",
+        "title": "Treasurer",
+        "duration": "Aug 2024 - April 2025",
+        "description": "Managed a budget of ₹20,000+ for university-level events; improved allocation transparency and reduced operational waste by 15%. Streamlined reporting processes and ensured financial accuracy using Google Sheets and MS Excel."
+      },
+      {
+        "company": "IEEE",
+        "title": "Creative Arts Co Lead",
+        "duration": "Aug 2023 to Aug 2024",
+        "description": "Directed design and setup for 10+ university exhibitions, driving 40% higher student participation. Collaborated cross-functionally to coordinate visual materials for branding and communications."
+      },
+      {
+        "company": "IEEE",
+        "title": "Technical Core Member",
+        "duration": "Aug 2022 to Aug 2023",
+        "description": "Developed Arduino-based automation prototypes, enhancing understanding of embedded systems and electronics. Presented mini-projects and guided peers in practical troubleshooting."
+      },
+      {
+        "company": "National Service Scheme (NSS)",
+        "title": "Volunteer",
+        "duration": "",
+        "description": "Led 12+ outreach initiatives focused on environmental and social responsibility. Coordinated logistics and reporting during government school visits and beach cleanups."
+      }
+    ],
+    "education": [
+      {
+        "institute": "Gandhi Institute of Technology & Management - Visakhapatnam",
+        "degree": "B.Tech in Electronics & Communication Engineering",
+        "year": "2021-2025"
+      },
+      {
+        "institute": "Tirumala Junior College",
+        "degree": "Intermediate - MPC",
+        "year": "2019-2021"
+      },
+      {
+        "institute": "DR. KKR Gowtham",
+        "degree": "10th (CBSE)",
+        "year": "2018-2019"
+      }
+    ],
+    "certifications": [],
+    "languages": [],
+    "projects": [
+      {
+        "title": "Distinguishing Ripeness Factor of Fruits",
+        "description": "Conducted destructive vs. non-destructive testing with ~80% accuracy in ripeness detection. Analyzed data to support agricultural quality assessment and contributed to the foundation for future sensor-based, non-destructive detection systems."
+      }
+    ],
+    "_raw_fields": {
+      "name": "Pavan Nalla",
+      "email": "npavanvskp@gmail.com",
+      "phone": "+91 9515223564",
+      "address": "",
+      "linkedin": "www.linkedin.com/in/nallapavan",
+      "summary": "An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills. Demonstrated leadership and adaptability through various positions of responsibility, showcasing a proactive approach, team collaboration, and a willingness to take on new challenges beyond my core field.",
+      "skills": [
+        "Data Analysis (Excel, Google Sheets)",
+        "Data Interpretation (MS Excel, Google Sheets, Data Visualization)",
+        "PowerPoint",
+        "SQL",
+        "Report Automation",
+        "Digital Marketing (Beginner)",
+        "Financial Literacy (basic understanding of markets and financial principles)",
+        "Cross-functional Collaboration",
+        "Analytical Thinking",
+        "Written & Verbal Communication",
+        "Customer-Centric Approach",
+        "Time Management",
+        "Presentation Skills"
+      ],
+      "experience": [
+        {
+          "company": "Airports Authority of India",
+          "title": "Intern",
+          "duration": "May - June 2024",
+          "description": "Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS (Communication, Navigation, and Surveillance) systems, including DVOR and ILS. Observed and documented standard aviation procedures and safety technologies such as X-ray baggage screening, CCTV surveillance, and biometric access control, building an understanding of compliance-driven workflows. Analyzed the integration of communication systems within airport infrastructure to support seamless and secure operations, contributing insights for a student report on airport system efficiency."
+        },
+        {
+          "company": "IEEE APS Society",
+          "title": "Treasurer",
+          "duration": "Aug 2024 - April 2025",
+          "description": "Managed a budget of ₹20,000+ for university-level events; improved allocation transparency and reduced operational waste by 15%. Streamlined reporting processes and ensured financial accuracy using Google Sheets and MS Excel."
+        },
+        {
+          "company": "IEEE",
+          "title": "Creative Arts Co Lead",
+          "duration": "Aug 2023 to Aug 2024",
+          "description": "Directed design and setup for 10+ university exhibitions, driving 40% higher student participation. Collaborated cross-functionally to coordinate visual materials for branding and communications."
+        },
+        {
+          "company": "IEEE",
+          "title": "Technical Core Member",
+          "duration": "Aug 2022 to Aug 2023",
+          "description": "Developed Arduino-based automation prototypes, enhancing understanding of embedded systems and electronics. Presented mini-projects and guided peers in practical troubleshooting."
+        },
+        {
+          "company": "National Service Scheme (NSS)",
+          "title": "Volunteer",
+          "duration": "",
+          "description": "Led 12+ outreach initiatives focused on environmental and social responsibility. Coordinated logistics and reporting during government school visits and beach cleanups."
+        }
+      ],
+      "education": [
+        {
+          "institute": "Gandhi Institute of Technology & Management - Visakhapatnam",
+          "degree": "B.Tech in Electronics & Communication Engineering",
+          "year": "2021-2025"
+        },
+        {
+          "institute": "Tirumala Junior College",
+          "degree": "Intermediate - MPC",
+          "year": "2019-2021"
+        },
+        {
+          "institute": "DR. KKR Gowtham",
+          "degree": "10th (CBSE)",
+          "year": "2018-2019"
+        }
+      ],
+      "certifications": [],
+      "languages": [],
+      "projects": [
+        {
+          "title": "Distinguishing Ripeness Factor of Fruits",
+          "description": "Conducted destructive vs. non-destructive testing with ~80% accuracy in ripeness detection. Analyzed data to support agricultural quality assessment and contributed to the foundation for future sensor-based, non-destructive detection systems."
+        }
+      ],
+      "positions_of_responsibility": [
+        {
+          "organization": "IEEE APS Society",
+          "role": "Treasurer",
+          "duration": "Aug 2024 - April 2025"
+        },
+        {
+          "organization": "IEEE",
+          "role": "Creative Arts Co Lead",
+          "duration": "Aug 2023 to Aug 2024"
+        },
+        {
+          "organization": "IEEE",
+          "role": "Technical Core Member",
+          "duration": "Aug 2022 to Aug 2023"
+        },
+        {
+          "organization": "National Service Scheme (NSS)",
+          "role": "Volunteer",
+          "duration": ""
+        }
+      ],
+      "community_involvement": [
+        {
+          "organization": "National Service Scheme (NSS)",
+          "role": "Volunteer",
+          "description": "Led 12+ outreach initiatives focused on environmental and social responsibility. Coordinated logistics and reporting during government school visits and beach cleanups."
+        }
+      ]
+    }
+  }
+]

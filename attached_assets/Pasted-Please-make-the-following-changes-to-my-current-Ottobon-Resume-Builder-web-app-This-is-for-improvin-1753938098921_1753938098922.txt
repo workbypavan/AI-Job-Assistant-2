@@ -1,0 +1,92 @@
+Please make the following changes to my current Ottobon Resume Builder web app. This is for improving layout, navigation, interactivity, and overall user experience. Use React and Tailwind CSS. Simulate behavior with mock data where needed.
+
+---
+
+### 1. ✅ Move Sidebar to Profile Icon (Not always visible)
+
+- Remove the fixed sidebar from the left.
+- Add a **Profile icon** to the top-right of the navigation bar.
+- On click of the Profile icon, **slide in the sidebar** from the left containing:
+  - Logged in as: Pavan
+  - Randomly generated mock user ID (e.g., `user_98ac2`)
+  - Menu items:
+    - [🏠 Academy]
+    - [👤 Profile]
+    - [⚙️ Services]
+    - Dark Mode Toggle
+  - Close (`X`) icon to dismiss the sidebar
+
+---
+
+### 2. ✅ Update Resume Agents Page
+
+- In the “Your AI Job Assistance Team” section:
+  - Keep Resume Builder Agent as active
+  - Below the 3 locked agents (Job Matching, Mock Interview, Expert App), add **3 more cards** under Services:
+    - Marketing Agent
+    - Pre-Sales Agent
+    - Invoice Management Agent
+  - All 6 non-resume cards should:
+    - Be slightly blurred
+    - Glow faintly
+    - Show lock icon and tooltip: “Complete Resume Builder to unlock”
+    - On click: popup message “Complete Resume Building First”
+
+---
+
+### 3. ✅ Fix Navigation and Transitions
+
+- Add [← Back] button on every page, top-left corner
+- When user clicks **Get Started** from homepage:
+  - Redirect to login page
+  - After login: redirect to Academy page (agent selection)
+- On Academy page, clicking Resume Builder should:
+  - Redirect to `/academy/resume-builder`
+  - Chat and preview components should be properly aligned (not overflowing)
+
+---
+
+### 4. ✅ Chat Enhancements
+
+- Chat screen:
+  - Align messages inside a scrollable, compact left pane
+  - Include a **typing input field** at the bottom
+  - When user clicks any option (e.g., Start from Scratch, Upload Resume), that choice must be reflected in chat
+  - When user types:
+    - “I don’t have a resume” → chat replies: “Start filling details manually”
+    - “I have a resume” → chat replies: “Upload your resume file”
+    - “I want to tailor resume” → chat replies: “Please paste JD URL or text”
+
+---
+
+### 5. ✅ Preview Screen Options and Layout
+
+- In the Preview screen of Resume Builder, show 3 cards:
+  1. **Don't have a resume** → show manual entry form
+  2. **Standard resume** → show upload field, simulate file handling
+     - When user uploads, ask for any file (you can prompt user to upload a demo resume)
+     - Do NOT store the file
+  3. **JD-based resume**:
+     - Ask user to upload resume
+     - Also input:
+       - Job Description URL (optional)
+       - Paste JD text (textarea)
+
+- All preview flows must be shown in **A4 page layout**
+  - Both input preview and enhanced version
+  - Maintain clean formatting
+
+---
+
+### 6. ✅ Resume Enhancement & Loading
+
+- After user clicks **Enhance Resume**:
+  - Show a **loading screen** saying:
+    - “Analyzing your resume…” (3–4 seconds)
+  - Then show **Before vs After** comparison:
+    - Side-by-side in A4 format
+    - Buttons: [Download Resume] [Share] [→ See Job Matches]
+
+---
+
+That’s all. Please apply these changes on top of the existing demo. Use modern layout, mock data where needed, and ensure alignment between chat and preview panel. Keep everything responsive.

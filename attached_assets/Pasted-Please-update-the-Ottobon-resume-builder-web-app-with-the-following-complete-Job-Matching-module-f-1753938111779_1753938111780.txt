@@ -1,0 +1,112 @@
+Please update the Ottobon resume builder web app with the following complete **Job Matching module flow**, based on uploaded screenshots. This builds on top of the Resume Builder Agent and transitions into job discovery and mock interview. Use Tailwind CSS, React, and mock data throughout.
+
+---
+
+## 1. FLOW ENTRY POINT
+
+- At the end of resume enhancement:
+  - Show in the chat:  
+    “Based on your enhanced resume, we’ve found a few jobs that match your profile.”
+    → Button: [See Job Matches]
+  - When clicked:
+    - Show a **loading screen** (as in “Job match loading page.png”)
+      - Progress bar (20% to 100%)
+      - Text: “Analyzing your resume...”, “Matching Skills...”, “Ranking Results...”, “Calculating Scores...”
+    - Then transition to **preview screen** with job cards
+
+---
+
+## 2. INITIAL JOB MATCH PAGE (INDIAN JOBS)
+
+- Show jobs like in “Jobs page.png” (design and layout).
+- Include job cards for Indian roles (e.g., Python Developer, Data Analyst).
+- Show a message in preview:  
+  “These are some suitable jobs based on your resume.”
+
+- In chat window:
+  - Show:
+    “Would you like to check other jobs using new filters?”
+    → If user types or clicks “Yes”:
+      - Show in chat: “Answer these questions in the preview screen.”
+      - Load the filters questionnaire (steps 1–7)
+
+---
+
+## 3. FILTER-BASED QUESTIONS FLOW
+
+Each step should appear in the **preview screen**, and chat should reflect the question & user response. Use the following images to design each step visually:
+
+1. **What type of job?** → use: `Job match 2.png`
+2. **Experience level** → use: `Job match 3.png`
+3. **Work setup (remote/on-site/hybrid)** → use: `Job match 4.png`
+4. **Location preferences** → use: `Job match 5.png`
+5. **Availability / Start date** → use: `Job match 6.png`
+6. **Expected salary** → use: `Job match 7.png`
+
+- Show navigation (← Previous | Next →) between steps
+- Track progress bar across steps (0% to 100%)
+- Store selected values in state (no backend for now)
+
+---
+
+## 4. MATCH RESULT PAGE
+
+- After filters are answered:
+  - Show a new **loading page** (similar to “Job match loading page.png”)
+  - Then display **job recommendations** based on answers:
+    - Layout from: “Job Final page.png”
+    - Match scores, tags (React, MongoDB, etc.)
+    - Highlight enhanced resume match percentage
+
+- In chat window:
+  - Show:
+    “These are the best suitable jobs based on your responses.”
+
+---
+
+## 5. FILTERS BUTTON (Chat Action)
+
+- Add “🛠 Filters” button in the chat anytime
+  - On click → reopens filter questionnaire (steps 1–7)
+  - Allows user to re-enter preferences and re-match
+
+---
+
+## 6. QUICK APPLY + MOCK INTERVIEW
+
+- In job card (e.g., Python Developer), when user clicks:
+  - [Quick Apply] → Show in chat:
+    “✅ You applied for Python Developer.”
+
+- Chat follow-up message:
+  “Want to do a quick mock interview for this role?”
+  → Button: [Go to Mock Interview]
+
+- On click:
+  - Simulate loading: “Setting up your mock interview...”
+  - Redirect user to: `/academy/mock-interview`
+  - Use same theme, keep chat + preview layout consistent
+
+---
+
+## 7. UI & SYNC BEHAVIOR
+
+- All user interactions in preview must reflect in chat:
+  - Example: If user selects “Hybrid”, chat shows: “Work setup selected: Hybrid”
+- Ensure back/next buttons persist throughout filter questions
+- All job match sections should match the **dark theme styling** of uploaded screenshots
+
+---
+
+## 8. MOCK DATA + UI ONLY
+
+- You may simulate the match score, keywords, and resume score
+- No backend integration needed
+- For demo, use hardcoded job list:
+  - Python Developer (Remote, 2 days ago, 89% match)
+  - Full Stack Engineer (On-site, 1 day ago, 91% match)
+  - Data Analyst (Hybrid, 3 days ago, 86% match)
+
+---
+
+Please implement the above Job Matching flow on top of the existing Resume Builder flow. Match the visual tone, color schemes, and component styles from the uploaded screenshots.

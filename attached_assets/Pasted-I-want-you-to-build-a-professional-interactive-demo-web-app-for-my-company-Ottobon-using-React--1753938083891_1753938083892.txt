@@ -1,0 +1,185 @@
+I want you to build a professional, interactive demo web app for my company **Ottobon** using React, Tailwind CSS, and JavaScript. This is a mock Job Assistant platform for users to build and enhance resumes. Simulate functionality with mock data. Use responsive design throughout.
+
+---
+
+## 1. TOP NAVIGATION & PROFILE
+
+- Navbar (always visible at top):
+  - Logo (left)
+  - [Get Started], [Login], [Sign Up] (right)
+  - Keep “Get Started” here only, remove it from Resume Builder block
+
+- **Profile Icon** on top-right (not a sidebar on load!)
+  - On click:
+    - Expand sidebar (left slide-out) with:
+      - “Logged in as: Pavan”
+      - Random mock user ID (e.g., `user_xyz892`)
+      - Navigation:
+        - [🏠 Academy]
+        - [👤 Profile]
+        - [⚙️ Services]
+      - Dark Mode toggle switch
+      - Logout button (mocked)
+    - This sidebar can be dismissed with a close icon
+
+---
+
+## 2. HOMEPAGE (`/`)
+
+- Scrollable landing page with sections:
+  - Hero header with short caption
+  - Scroll cue
+  - Brief intro to all 4 Job Assistant Agents:
+    1. Resume Builder Agent
+    2. Job Matching Agent
+    3. Mock Interview Agent
+    4. Expert App Agent
+  - Use engaging cards with hover effects, icons, animations
+  - “Get Started” CTA button → redirects to Login
+
+- Floating **chat bubble** (bottom-right):
+  - On click → opens small assistant chat
+    - Greets: “Hi! How can I help you?”
+    - If user types: “I want to create a resume”
+      → Bot replies: “Great! Try our Resume Building Agent”
+      → [🚀 Try Resume Builder] button
+        - On click → show loading spinner: “Preparing your dashboard…”
+        - Redirect to `/academy/resume-builder`
+
+---
+
+## 3. LOGIN / SIGNUP
+
+- Clean login/signup with animations
+- Right panel has captions or illustrations
+- On login → store mock user_id in localStorage and go to `/academy`
+
+---
+
+## 4. ACADEMY VIEW (`/academy`)
+
+- Show 4 Agent Cards:
+  1. Resume Builder Agent (active)
+  2. Job Matching Agent (locked)
+  3. Mock Interview Agent (locked)
+  4. Expert App Agent (locked)
+
+- Locked agents:
+  - Glow slightly
+  - Show lock icon
+  - Tooltip: “🔒 Complete Resume Builder to Unlock”
+  - On click → popup: “Complete Resume first to access this agent”
+
+- Below agents, also show 3 **Services**:
+  1. Marketing Agent
+  2. Pre-Sales Agent
+  3. Invoice Management Agent
+  - All disabled
+  - Same locked message on click
+
+- Button: [← Back] always available to return to previous page
+
+---
+
+## 5. RESUME BUILDER AGENT (`/academy/resume-builder`)
+
+- Two-column layout:
+  - **Left (Chat Panel)**:
+    - Title: Resume Builder
+    - Chat box with:
+      - Welcome message
+      - Options shown:
+        ```
+        1. Start from Scratch
+        2. Upload and Enhance Existing Resume
+        3. JD-based Resume Builder
+        ```
+      - Chat should reflect selected option
+      - Input box to allow user to type
+        - If user types:
+          - “I don’t have a resume” → bot: “Start filling manually.”
+          - “I have a resume” → bot: “Great! Upload below.”
+          - “Want to tailor resume” → bot: “Paste JD URL or text.”
+
+  - **Right (Preview Panel)**:
+    - 3 cards:
+      1. **Start from Scratch**:
+         - Form for:
+           - Name, email, phone
+           - Education
+           - Experience
+           - Skills
+         - A4-sized layout
+         - Live fill preview
+         - After form → [Enhance Resume] button
+           - On click → show “Analyzing your resume…” screen
+           - Then show new enhanced template (mocked)
+           - Provide: [Download], [Share], [→ See Job Matches]
+
+      2. **Upload Resume**:
+         - Ask user to upload any file (PDF/DOC)
+         - You can prompt: “Please upload the sample file you have.”
+         - On upload:
+           - Show message in chat
+           - Extracted fields shown in A4-sized editable form:
+             - Name, Email, Experience, Education, Skills
+           - [Enhance Resume] → loading screen → new version
+
+      3. **JD-based Resume**:
+         - Input:
+           - Upload Resume file
+           - Input: Paste JD URL or full JD description
+         - On Submit → simulate resume customization
+         - Show enhanced resume in A4 format
+
+---
+
+## 6. A4 SIZE PREVIEW FORMATTING
+
+- Resume Preview (before and after enhancement):
+  - A4 page layout
+  - Clean margins, readable typography
+  - Simulated professional formatting
+
+---
+
+## 7. LOADING SCREENS
+
+Whenever transitions happen:
+- Show overlay with spinner and messages like:
+  - “Analyzing your resume…”
+  - “Formatting your resume…”
+  - “Tailoring resume for job…”
+
+---
+
+## 8. CHAT-TO-PREVIEW SYNC
+
+Whatever user clicks or types in chat:
+- Must reflect on preview panel
+- Example:
+  - User types: “I don’t have a resume” → preview opens manual form
+  - User selects option 2 → preview opens upload section
+
+---
+
+## 9. MISC UX POLISH
+
+- Always show:
+  - [← Back] button at top-left of each page
+  - Dark mode toggle in Profile sidebar
+  - Floating chat bubble in all views
+- Resume sections must not overflow; if form grows, use scroll inside A4 frame
+
+---
+
+## 10. MOCKING
+
+- All backend (n8n) calls can be mocked
+- File upload should accept any dummy file
+- Resume enhancement can be a simple redesign or layout switch
+- No need to store any real data
+
+---
+
+Please implement everything above into a modular, clean, scrollable React + Tailwind site. Use mock content and smooth transitions so the demo looks functional.
