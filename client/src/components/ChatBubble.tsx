@@ -1,0 +1,97 @@
+import { useState } from 'react';
+import { useChat } from '../hooks/useChat';
+
+export const ChatBubble = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { messages, addMessage } = useChat();
+  const [input, setInput] = useState('');
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+    
+    addMessage(input, true);
+    setInput('');
+    
+    // Simulate AI response
+    setTimeout(() => {
+      if (input.toLowerCase().includes('resume')) {
+        addMessage("I can help you with resume building! Try our Resume Builder Agent for the best results.");
+      } else if (input.toLowerCase().includes('job')) {
+        addMessage("Looking for jobs? Our Job Matching Agent can help you find perfect opportunities!");
+      } else if (input.toLowerCase().includes('interview')) {
+        addMessage("Great! Our Mock Interview Agent can help you practice and improve your interview skills.");
+      } else {
+        addMessage("I can help you with resume building, job matching, and interview preparation. What would you like to work on?");
+      }
+    }, 1000);
+  };
+
+  return (
+    <>
+      {/* Chat Bubble */}
+      <div className="fixed bottom-6 right-6 z-30">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-14 h-14 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 hover:scale-110 flex items-center justify-center"
+        >
+          <i className="fas fa-comments text-xl"></i>
+        </button>
+      </div>
+
+      {/* Chat Window */}
+      {isOpen && (
+        <div className="fixed bottom-24 right-6 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-30">
+          <div className="bg-blue-600 text-white p-4 rounded-t-xl">
+            <div className="flex justify-between items-center">
+              <h3 className="font-semibold">AI Assistant</h3>
+              <button 
+                onClick={() => setIsOpen(false)}
+                className="text-white hover:text-gray-200 transition-colors"
+              >
+                <i className="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div className="p-4 h-64 overflow-y-auto scrollbar-thin space-y-3">
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
+              <p className="text-sm">Hi! How can I help you today?</p>
+            </div>
+            
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`rounded-lg p-3 ${
+                  message.isUser
+                    ? 'bg-gray-100 dark:bg-gray-700 ml-8'
+                    : 'bg-blue-50 dark:bg-blue-900/20'
+                }`}
+              >
+                <p className="text-sm">{message.content}</p>
+              </div>
+            ))}
+          </div>
+          
+          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex space-x-2">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                placeholder="Type your message..."
+                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+              />
+              <button
+                onClick={handleSend}
+                className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                <i className="fas fa-paper-plane text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
