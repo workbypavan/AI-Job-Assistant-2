@@ -1,25 +1,32 @@
 import { useState } from 'react';
 import { useChat } from '../hooks/useChat';
+import { useLocation } from 'wouter';
 
 export const ChatBubble = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const { messages, addMessage } = useChat();
   const [input, setInput] = useState('');
+  const [, setLocation] = useLocation();
 
   const handleSend = () => {
     if (!input.trim()) return;
     
     addMessage(input, true);
+    const userInput = input.toLowerCase();
     setInput('');
     
     // Simulate AI response
     setTimeout(() => {
-      if (input.toLowerCase().includes('resume')) {
-        addMessage("I can help you with resume building! Try our Resume Builder Agent for the best results.");
-      } else if (input.toLowerCase().includes('job')) {
+      if (userInput.includes('resume') || userInput.includes('cv')) {
+        addMessage("I'll redirect you to our Resume Builder where you can create, upload, or enhance your resume!");
+        setTimeout(() => {
+          setLocation('/resume-builder');
+          setIsOpen(false);
+        }, 1500);
+      } else if (userInput.includes('job') || userInput.includes('career')) {
         addMessage("Looking for jobs? Our Job Matching Agent can help you find perfect opportunities!");
-      } else if (input.toLowerCase().includes('interview')) {
+      } else if (userInput.includes('interview') || userInput.includes('practice')) {
         addMessage("Great! Our Mock Interview Agent can help you practice and improve your interview skills.");
       } else {
         addMessage("I can help you with resume building, job matching, and interview preparation. What would you like to work on?");
@@ -41,8 +48,8 @@ export const ChatBubble = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-30">
-          <div className="bg-blue-600 text-white p-4 rounded-t-xl">
+        <div className="fixed bottom-24 right-6 w-80 max-h-[calc(100vh-120px)] bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-30 flex flex-col">
+          <div className="bg-blue-600 text-white p-4 rounded-t-xl flex-shrink-0">
             <div className="flex justify-between items-center">
               <h3 className="font-semibold">AI Assistant</h3>
               <div className="flex items-center space-x-2">
@@ -66,9 +73,9 @@ export const ChatBubble = () => {
           
           {!isMinimized && (
             <>
-              <div className="p-4 h-64 overflow-y-auto scrollbar-thin space-y-3">
+              <div className="flex-1 p-4 overflow-y-auto space-y-3 min-h-0">
                 <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
-                  <p className="text-sm">Hi! How can I help you today?</p>
+                  <p className="text-sm">Hi! How can I help you today? I can assist with resumes, job matching, and interview preparation.</p>
                 </div>
                 
                 {messages.map((message) => (
@@ -85,14 +92,14 @@ export const ChatBubble = () => {
                 ))}
               </div>
               
-              <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="p-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
                 <div className="flex space-x-2">
                   <input
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                    placeholder="Type your message..."
+                    placeholder="Ask about resumes, jobs, or interviews..."
                     className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                   />
                   <button

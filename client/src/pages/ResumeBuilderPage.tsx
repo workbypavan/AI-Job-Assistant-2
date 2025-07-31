@@ -15,31 +15,39 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
   const [loadingConfig, setLoadingConfig] = useState({ title: '', message: '' });
   const [isChatMinimized, setIsChatMinimized] = useState(false);
   
-  // Form data for live preview
+  // Form data for live preview - starts blank for scratch mode
   const [formData, setFormData] = useState({
-    name: 'Pavan Nalla',
-    email: 'npavanvskp@gmail.com',
-    phone: '+91 9515223564',
-    linkedin: 'www.linkedin.com/in/nallapavan',
-    summary: 'An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills.',
+    name: '',
+    email: '',
+    phone: '',
+    linkedin: '',
+    summary: '',
     education: [
       {
-        degree: 'B.Tech in Electronics & Communication Engineering',
-        institution: 'Gandhi Institute of Technology & Management - Visakhapatnam',
-        year: '2021-2025',
+        degree: '',
+        institution: '',
+        year: '',
         gpa: ''
       }
     ],
     experience: [
       {
-        title: 'Technical Intern',
-        company: 'Airports Authority of India',
-        period: 'May 2024 - June 2024',
-        description: 'Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS workflows.'
+        title: '',
+        company: '',
+        period: '',
+        description: ''
       }
     ],
-    skills: ['Data Analysis', 'Digital Marketing', 'Python', 'MS Excel', 'Google Sheets', 'PowerPoint', 'SQL']
+    skills: [] as string[],
+    customSections: [] as Array<{
+      title: string;
+      content: Array<{ title?: string; description?: string } | string>;
+    }>
   });
+
+  const [showCustomSectionDialog, setShowCustomSectionDialog] = useState(false);
+  const [newSectionTitle, setNewSectionTitle] = useState('');
+  const [showViewFullResume, setShowViewFullResume] = useState(false);
 
   const handleOptionSelect = (option: 'scratch' | 'upload' | 'jd') => {
     addMessage(`Selected: ${option === 'scratch' ? 'Start from Scratch' : option === 'upload' ? 'Upload and Enhance' : 'JD-based Resume'}`, true);
@@ -50,6 +58,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
       setCurrentView('upload');
     } else if (option === 'scratch') {
       responseText = "Perfect! Let's build your resume from scratch. I'll guide you through each section.";
+      // Keep form data blank for scratch mode
       setCurrentView('manual');
     } else if (option === 'jd') {
       responseText = "Excellent! Choose how you want to provide the job description to create a tailored resume.";
@@ -57,6 +66,103 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     }
     
     setTimeout(() => addMessage(responseText), 500);
+  };
+
+  const loadUserData = () => {
+    // Load the real user data from the attached file
+    setFormData({
+      name: 'Pavan Nalla',
+      email: 'npavanvskp@gmail.com',
+      phone: '+91 9515223564',
+      linkedin: 'www.linkedin.com/in/nallapavan',
+      summary: 'An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills. Demonstrated leadership and adaptability through various positions of responsibility, showcasing a proactive approach, team collaboration, and a willingness to take on new challenges beyond my core field.',
+      education: [
+        {
+          degree: 'B.Tech in Electronics & Communication Engineering',
+          institution: 'Gandhi Institute of Technology & Management - Visakhapatnam',
+          year: '2021-2025',
+          gpa: ''
+        },
+        {
+          degree: 'Intermediate - MPC',
+          institution: 'Tirumala Junior College',
+          year: '2019-2021',
+          gpa: ''
+        },
+        {
+          degree: '10th (CBSE)',
+          institution: 'DR. KKR Gowtham',
+          year: '2018-2019',
+          gpa: ''
+        }
+      ],
+      experience: [
+        {
+          title: 'Intern',
+          company: 'Airports Authority of India',
+          period: 'May - June 2024',
+          description: 'Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS systems, including DVOR and ILS. Observed and documented standard aviation procedures and safety technologies such as X-ray baggage screening, CCTV surveillance, and biometric access control.'
+        },
+        {
+          title: 'Treasurer',
+          company: 'IEEE APS Society',
+          period: 'Aug 2024 - April 2025',
+          description: 'Managed a budget of ₹20,000+ for university-level events; improved allocation transparency and reduced operational waste by 15%. Streamlined reporting processes and ensured financial accuracy using Google Sheets and MS Excel.'
+        },
+        {
+          title: 'Creative Arts Co Lead',
+          company: 'IEEE',
+          period: 'Aug 2023 to Aug 2024',
+          description: 'Directed design and setup for 10+ university exhibitions, driving 40% higher student participation. Collaborated cross-functionally to coordinate visual materials for branding and communications.'
+        },
+        {
+          title: 'Technical Core Member',
+          company: 'IEEE',
+          period: 'Aug 2022 to Aug 2023',
+          description: 'Developed Arduino-based automation prototypes, enhancing understanding of embedded systems and electronics. Presented mini-projects and guided peers in practical troubleshooting.'
+        }
+      ],
+      skills: [
+        'Data Analysis (Excel, Google Sheets)',
+        'Data Interpretation (MS Excel, Google Sheets, Data Visualization)',
+        'PowerPoint',
+        'SQL',
+        'Report Automation',
+        'Digital Marketing (Beginner)',
+        'Financial Literacy',
+        'Cross-functional Collaboration',
+        'Analytical Thinking',
+        'Written & Verbal Communication',
+        'Customer-Centric Approach',
+        'Time Management',
+        'Presentation Skills'
+      ],
+      customSections: [
+        {
+          title: 'PROJECTS',
+          content: [
+            {
+              title: 'Distinguishing Ripeness Factor of Fruits',
+              description: 'Conducted destructive vs. non-destructive testing with ~80% accuracy in ripeness detection. Analyzed data to support agricultural quality assessment and contributed to the foundation for future sensor-based, non-destructive detection systems.'
+            }
+          ]
+        },
+        {
+          title: 'POSITIONS OF RESPONSIBILITY',
+          content: [
+            'IEEE APS Society - Treasurer (Aug 2024 - April 2025)',
+            'IEEE - Creative Arts Co Lead (Aug 2023 to Aug 2024)',
+            'IEEE - Technical Core Member (Aug 2022 to Aug 2023)'
+          ]
+        },
+        {
+          title: 'COMMUNITY INVOLVEMENT',
+          content: [
+            'National Service Scheme (NSS) Volunteer - Led 12+ outreach initiatives focused on environmental and social responsibility. Coordinated logistics and reporting during government school visits and beach cleanups.'
+          ]
+        }
+      ]
+    });
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -71,6 +177,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
       
       setTimeout(() => {
         setIsLoading(false);
+        loadUserData(); // Load the real user data
         setCurrentView('extracted');
         addMessage('✅ Resume uploaded and parsed successfully! Review the extracted data and make any edits needed.');
       }, 3000);
@@ -140,6 +247,40 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     const newExperience = [...formData.experience];
     newExperience[index] = { ...newExperience[index], [field]: value };
     setFormData(prev => ({ ...prev, experience: newExperience }));
+  };
+
+  const addEducation = () => {
+    setFormData(prev => ({
+      ...prev,
+      education: [...prev.education, { degree: '', institution: '', year: '', gpa: '' }]
+    }));
+  };
+
+  const addExperience = () => {
+    setFormData(prev => ({
+      ...prev,
+      experience: [...prev.experience, { title: '', company: '', period: '', description: '' }]
+    }));
+  };
+
+  const addCustomSection = () => {
+    if (newSectionTitle.trim()) {
+      setFormData(prev => ({
+        ...prev,
+        customSections: [...prev.customSections, { title: newSectionTitle.toUpperCase(), content: [''] }]
+      }));
+      setNewSectionTitle('');
+      setShowCustomSectionDialog(false);
+    }
+  };
+
+  const addSkill = (skill: string) => {
+    if (skill.trim() && !formData.skills.includes(skill.trim())) {
+      setFormData(prev => ({
+        ...prev,
+        skills: [...prev.skills, skill.trim()]
+      }));
+    }
   };
 
   const downloadResume = () => {
@@ -380,7 +521,10 @@ ${formData.skills.join(', ')}`;
                 <div>
                   <div className="flex justify-between items-center mb-4">
                     <h4 className="text-lg font-semibold">Education</h4>
-                    <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                    <button 
+                      onClick={addEducation}
+                      className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                    >
                       <i className="fas fa-plus mr-1"></i>Add Education
                     </button>
                   </div>
@@ -423,7 +567,10 @@ ${formData.skills.join(', ')}`;
                 <div>
                   <div className="flex justify-between items-center mb-4">
                     <h4 className="text-lg font-semibold">Experience</h4>
-                    <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                    <button 
+                      onClick={addExperience}
+                      className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                    >
                       <i className="fas fa-plus mr-1"></i>Add Experience
                     </button>
                   </div>
@@ -467,6 +614,70 @@ ${formData.skills.join(', ')}`;
                           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
                         />
                       </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Skills */}
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <h4 className="text-lg font-semibold">Skills</h4>
+                    <div className="flex space-x-2">
+                      <input 
+                        type="text" 
+                        placeholder="Add a skill..."
+                        className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                        onKeyPress={(e) => {
+                          if (e.key === 'Enter') {
+                            addSkill((e.target as HTMLInputElement).value);
+                            (e.target as HTMLInputElement).value = '';
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {formData.skills.map((skill, index) => (
+                      <span key={index} className="px-3 py-1 bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 text-sm rounded-full">
+                        {skill}
+                        <button 
+                          onClick={() => setFormData(prev => ({ ...prev, skills: prev.skills.filter((_, i) => i !== index) }))}
+                          className="ml-2 text-blue-600 hover:text-blue-800"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Custom Sections */}
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <h4 className="text-lg font-semibold">Custom Sections</h4>
+                    <button 
+                      onClick={() => setShowCustomSectionDialog(true)}
+                      className="px-3 py-1 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors"
+                    >
+                      <i className="fas fa-plus mr-1"></i>Add Custom Section
+                    </button>
+                  </div>
+                  {formData.customSections.map((section, index) => (
+                    <div key={index} className="border border-gray-200 dark:border-gray-600 rounded-lg p-4 mb-4">
+                      <h5 className="font-medium mb-2">{section.title}</h5>
+                      {section.content.map((item, itemIndex) => (
+                        <textarea
+                          key={itemIndex}
+                          value={typeof item === 'string' ? item : `${item.title || ''}: ${item.description || ''}`}
+                          onChange={(e) => {
+                            const newSections = [...formData.customSections];
+                            newSections[index].content[itemIndex] = e.target.value;
+                            setFormData(prev => ({ ...prev, customSections: newSections }));
+                          }}
+                          rows={2}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm mb-2"
+                        />
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -517,7 +728,7 @@ ${formData.skills.join(', ')}`;
                   ))}
                 </div>
 
-                <div>
+                <div className="mb-6">
                   <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">CORE COMPETENCIES</h2>
                   <div className="flex flex-wrap gap-2">
                     {formData.skills.map((skill, index) => (
@@ -525,9 +736,34 @@ ${formData.skills.join(', ')}`;
                     ))}
                   </div>
                 </div>
+
+                {/* Custom Sections in Preview */}
+                {formData.customSections.map((section, index) => (
+                  <div key={index} className="mb-6">
+                    <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">{section.title}</h2>
+                    {section.content.map((item, itemIndex) => (
+                      <div key={itemIndex} className="mb-2">
+                        {typeof item === 'string' ? (
+                          <p className="text-sm text-gray-700">{item}</p>
+                        ) : (
+                          <div>
+                            {item.title && <h3 className="font-semibold text-gray-900 text-sm">{item.title}</h3>}
+                            {item.description && <p className="text-sm text-gray-600">• {item.description}</p>}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
               
               <div className="flex justify-center space-x-4 mt-6">
+                <button 
+                  onClick={() => setShowViewFullResume(true)}
+                  className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+                >
+                  <i className="fas fa-eye mr-2"></i>View Full Resume
+                </button>
                 <button 
                   onClick={downloadResume}
                   className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
@@ -878,52 +1114,10 @@ ${formData.skills.join(', ')}`;
           
           {!isChatMinimized && (
             <>
-              <div className="flex-1 p-4 overflow-y-auto scrollbar-thin space-y-4">
+              <div className="flex-1 p-4 overflow-y-auto space-y-4 max-h-[calc(100vh-200px)]">
                 {/* Welcome Message */}
                 <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
                   <p className="text-sm">Welcome! I'm here to help you build an amazing resume. Choose one of the options in the preview screen to get started.</p>
-                </div>
-                
-                {/* Options */}
-                <div className="space-y-2">
-                  <button 
-                    onClick={() => handleOptionSelect('scratch')}
-                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-                  >
-                    <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mt-1">
-                      <i className="fas fa-edit text-blue-600 dark:text-blue-400 text-sm"></i>
-                    </div>
-                    <div>
-                      <div className="font-medium">1. Start from Scratch</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
-                    </div>
-                  </button>
-                  
-                  <button 
-                    onClick={() => handleOptionSelect('upload')}
-                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-                  >
-                    <div className="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mt-1">
-                      <i className="fas fa-upload text-green-600 dark:text-green-400 text-sm"></i>
-                    </div>
-                    <div>
-                      <div className="font-medium">2. Upload and Enhance Existing Resume</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
-                    </div>
-                  </button>
-                  
-                  <button 
-                    onClick={() => handleOptionSelect('jd')}
-                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-                  >
-                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mt-1">
-                      <i className="fas fa-bullseye text-purple-600 dark:text-purple-400 text-sm"></i>
-                    </div>
-                    <div>
-                      <div className="font-medium">3. JD-based Resume Builder</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
-                    </div>
-                  </button>
                 </div>
 
                 {/* Chat Messages */}
@@ -984,6 +1178,161 @@ ${formData.skills.join(', ')}`;
         message={loadingConfig.message}
         onComplete={() => setIsLoading(false)}
       />
+
+      {/* Custom Section Dialog */}
+      {showCustomSectionDialog && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold mb-4">Add Custom Section</h3>
+            <input
+              type="text"
+              value={newSectionTitle}
+              onChange={(e) => setNewSectionTitle(e.target.value)}
+              placeholder="Enter section title (e.g., Certifications, Projects)"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 mb-4"
+            />
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => setShowCustomSectionDialog(false)}
+                className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={addCustomSection}
+                className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Add Section
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* View Full Resume Modal */}
+      {showViewFullResume && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-xl font-semibold">Full Resume Preview</h3>
+                <button
+                  onClick={() => setShowViewFullResume(false)}
+                  className="text-gray-500 hover:text-gray-700"
+                >
+                  <i className="fas fa-times text-xl"></i>
+                </button>
+              </div>
+              
+              <div className="bg-white p-8 rounded-lg shadow-lg" style={{ fontFamily: 'Arial, sans-serif', fontSize: '12px', lineHeight: '1.4' }}>
+                {/* Complete resume format matching the attached image */}
+                <div className="text-center mb-4">
+                  <h1 className="text-xl font-bold text-black uppercase tracking-wide">{formData.name}</h1>
+                  <p className="text-xs text-black mt-1">{formData.linkedin}</p>
+                  <p className="text-xs text-black">email: {formData.email}</p>
+                  <p className="text-xs text-black">PHONE: {formData.phone}</p>
+                </div>
+
+                {formData.summary && (
+                  <>
+                    <p className="text-sm text-black mb-4 leading-relaxed">{formData.summary}</p>
+                    <hr className="border-black mb-4" />
+                  </>
+                )}
+
+                {/* Education */}
+                {formData.education.some(edu => edu.degree || edu.institution) && (
+                  <>
+                    <div className="mb-4">
+                      <h2 className="text-sm font-bold text-black uppercase mb-2">EDUCATION</h2>
+                      {formData.education.map((edu, index) => (
+                        <div key={index} className="mb-3">
+                          <div className="flex justify-between">
+                            <div>
+                              <p className="text-xs text-black">{edu.institution}</p>
+                              <p className="text-xs text-black">{edu.degree}</p>
+                            </div>
+                            <p className="text-xs text-black">{edu.year}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <hr className="border-black mb-4" />
+                  </>
+                )}
+
+                {/* Experience */}
+                {formData.experience.some(exp => exp.title || exp.company) && (
+                  <>
+                    <div className="mb-4">
+                      <h2 className="text-sm font-bold text-black uppercase mb-2">EXPERIENCE</h2>
+                      {formData.experience.map((exp, index) => (
+                        <div key={index} className="mb-3">
+                          <div className="flex justify-between mb-1">
+                            <p className="text-xs font-bold text-black uppercase">{exp.company}</p>
+                            <p className="text-xs text-black">{exp.period}</p>
+                          </div>
+                          <p className="text-xs text-black mb-1">{exp.title}</p>
+                          <p className="text-xs text-black">- {exp.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <hr className="border-black mb-4" />
+                  </>
+                )}
+
+                {/* Custom Sections */}
+                {formData.customSections.map((section, index) => (
+                  <div key={index}>
+                    <div className="mb-4">
+                      <h2 className="text-sm font-bold text-black uppercase mb-2">{section.title}</h2>
+                      {section.content.map((item, itemIndex) => (
+                        <div key={itemIndex} className="mb-2">
+                          {typeof item === 'string' ? (
+                            <p className="text-xs text-black leading-relaxed">{item}</p>
+                          ) : (
+                            <div>
+                              {item.title && <p className="text-xs font-bold text-black">{item.title}</p>}
+                              {item.description && <p className="text-xs text-black">- {item.description}</p>}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <hr className="border-black mb-4" />
+                  </div>
+                ))}
+
+                {/* Skills */}
+                {formData.skills.length > 0 && (
+                  <div>
+                    <h2 className="text-sm font-bold text-black uppercase mb-2">SKILLS</h2>
+                    <p className="text-xs text-black">{formData.skills.join(', ')}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex justify-center space-x-4 mt-6">
+                <button 
+                  onClick={downloadResume}
+                  className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+                >
+                  <i className="fas fa-download mr-2"></i>Download Resume
+                </button>
+                <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                  <i className="fas fa-share mr-2"></i>Share
+                </button>
+                <button 
+                  onClick={handleSeeJobMatches}
+                  className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                >
+                  <i className="fas fa-arrow-right mr-2"></i>See Job Matches
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };
