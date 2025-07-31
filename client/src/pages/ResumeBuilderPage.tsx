@@ -9,11 +9,37 @@ interface ResumeBuilderPageProps {
 
 export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
   const { messages, addMessage } = useChat();
-  const [currentView, setCurrentView] = useState<'default' | 'upload' | 'manual' | 'jd' | 'analyzing' | 'extracted' | 'enhanced'>('default');
+  const [currentView, setCurrentView] = useState<'default' | 'upload' | 'manual' | 'jd' | 'analyzing' | 'extracted' | 'enhanced' | 'jd-options'>('default');
   const [chatInput, setChatInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [loadingConfig, setLoadingConfig] = useState({ title: '', message: '' });
   const [isChatMinimized, setIsChatMinimized] = useState(false);
+  
+  // Form data for live preview
+  const [formData, setFormData] = useState({
+    name: 'Pavan Nalla',
+    email: 'npavanvskp@gmail.com',
+    phone: '+91 9515223564',
+    linkedin: 'www.linkedin.com/in/nallapavan',
+    summary: 'An Electronics and Communication Engineering graduate actively seeking opportunities across diverse domains. Equipped with internship experience and a strong foundation in technical and interpersonal skills.',
+    education: [
+      {
+        degree: 'B.Tech in Electronics & Communication Engineering',
+        institution: 'Gandhi Institute of Technology & Management - Visakhapatnam',
+        year: '2021-2025',
+        gpa: ''
+      }
+    ],
+    experience: [
+      {
+        title: 'Technical Intern',
+        company: 'Airports Authority of India',
+        period: 'May 2024 - June 2024',
+        description: 'Gained operational exposure to airport systems by shadowing airside operations, terminal management, and CNS workflows.'
+      }
+    ],
+    skills: ['Data Analysis', 'Digital Marketing', 'Python', 'MS Excel', 'Google Sheets', 'PowerPoint', 'SQL']
+  });
 
   const handleOptionSelect = (option: 'scratch' | 'upload' | 'jd') => {
     addMessage(`Selected: ${option === 'scratch' ? 'Start from Scratch' : option === 'upload' ? 'Upload and Enhance' : 'JD-based Resume'}`, true);
@@ -26,8 +52,8 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
       responseText = "Perfect! Let's build your resume from scratch. I'll guide you through each section.";
       setCurrentView('manual');
     } else if (option === 'jd') {
-      responseText = "Excellent! Upload your resume and paste the job description to create a tailored version.";
-      setCurrentView('jd');
+      responseText = "Excellent! Choose how you want to provide the job description to create a tailored resume.";
+      setCurrentView('jd-options');
     }
     
     setTimeout(() => addMessage(responseText), 500);
@@ -97,8 +123,155 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     }, 1000);
   };
 
+  const handleFormDataChange = (field: string, value: any) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleEducationChange = (index: number, field: string, value: string) => {
+    const newEducation = [...formData.education];
+    newEducation[index] = { ...newEducation[index], [field]: value };
+    setFormData(prev => ({ ...prev, education: newEducation }));
+  };
+
+  const handleExperienceChange = (index: number, field: string, value: string) => {
+    const newExperience = [...formData.experience];
+    newExperience[index] = { ...newExperience[index], [field]: value };
+    setFormData(prev => ({ ...prev, experience: newExperience }));
+  };
+
+  const downloadResume = () => {
+    // Create downloadable resume content
+    const resumeContent = `${formData.name.toUpperCase()}
+${formData.linkedin}
+email: ${formData.email}
+PHONE: ${formData.phone}
+
+${'_'.repeat(60)}
+
+EDUCATION
+${formData.education.map(edu => `${edu.institution}\t${edu.year}
+${edu.degree}`).join('\n')}
+
+${'_'.repeat(60)}
+
+EXPERIENCE
+${formData.experience.map(exp => `${exp.company.toUpperCase()}\t${exp.period}
+${exp.title}
+- ${exp.description}`).join('\n\n')}
+
+${'_'.repeat(60)}
+
+SKILLS
+${formData.skills.join(', ')}`;
+
+    const blob = new Blob([resumeContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${formData.name.replace(' ', '_')}_Resume.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const renderPreviewContent = () => {
     switch (currentView) {
+      case 'default':
+        return (
+          <div className="text-center py-20">
+            <div className="w-24 h-24 bg-blue-100 dark:bg-blue-900/20 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <i className="fas fa-file-alt text-blue-600 dark:text-blue-400 text-3xl"></i>
+            </div>
+            <h3 className="text-xl font-semibold mb-3">Choose an option to get started</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-8">Select one of the resume building options from the chat panel to begin.</p>
+            
+            {/* Show the same 3 options in preview */}
+            <div className="max-w-md mx-auto space-y-3">
+              <button 
+                onClick={() => handleOptionSelect('scratch')}
+                className="w-full flex items-center space-x-3 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 transition-colors"
+              >
+                <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+                  <i className="fas fa-edit text-blue-600 dark:text-blue-400"></i>
+                </div>
+                <div className="text-left">
+                  <div className="font-medium">1. Start from Scratch</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
+                </div>
+              </button>
+              
+              <button 
+                onClick={() => handleOptionSelect('upload')}
+                className="w-full flex items-center space-x-3 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-green-500 transition-colors"
+              >
+                <div className="w-10 h-10 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+                  <i className="fas fa-upload text-green-600 dark:text-green-400"></i>
+                </div>
+                <div className="text-left">
+                  <div className="font-medium">2. Upload and Enhance Existing Resume</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
+                </div>
+              </button>
+              
+              <button 
+                onClick={() => handleOptionSelect('jd')}
+                className="w-full flex items-center space-x-3 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-500 transition-colors"
+              >
+                <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center">
+                  <i className="fas fa-bullseye text-purple-600 dark:text-purple-400"></i>
+                </div>
+                <div className="text-left">
+                  <div className="font-medium">3. JD-based Resume Builder</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        );
+
+      case 'jd-options':
+        return (
+          <div className="max-w-2xl mx-auto py-8">
+            <div className="text-center mb-8">
+              <h3 className="text-xl font-semibold mb-3">JD-based Resume Builder</h3>
+              <p className="text-gray-600 dark:text-gray-400">Choose how you want to provide the job description</p>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h4 className="font-medium mb-4">Option 1: Paste Job Posting URL</h4>
+                <input 
+                  type="url" 
+                  placeholder="https://example.com/job-posting"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                />
+                <button className="mt-3 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                  Fetch Job Details
+                </button>
+              </div>
+              
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h4 className="font-medium mb-4">Option 2: Paste Job Description Directly</h4>
+                <textarea 
+                  placeholder="Paste the complete job description here..."
+                  rows={8}
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                ></textarea>
+                <button 
+                  onClick={() => setCurrentView('manual')}
+                  className="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                >
+                  Build Tailored Resume
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+
       case 'upload':
         return (
           <div className="text-center py-12">
@@ -139,17 +312,253 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
           </div>
         );
 
+      case 'manual':
+        return (
+          <div className="grid lg:grid-cols-2 gap-8 h-full">
+            {/* Left: Form */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 space-y-6 overflow-y-auto">
+              <div className="text-center mb-4">
+                <h3 className="text-xl font-semibold">Build Your Resume</h3>
+              </div>
+              
+              <div className="space-y-6">
+                {/* Personal Details */}
+                <div>
+                  <h4 className="text-lg font-semibold border-b border-gray-200 dark:border-gray-700 pb-2 mb-4">Personal Details</h4>
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Name</label>
+                      <input 
+                        type="text" 
+                        value={formData.name}
+                        onChange={(e) => handleFormDataChange('name', e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Email</label>
+                      <input 
+                        type="email" 
+                        value={formData.email}
+                        onChange={(e) => handleFormDataChange('email', e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Phone</label>
+                      <input 
+                        type="text" 
+                        value={formData.phone}
+                        onChange={(e) => handleFormDataChange('phone', e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">LinkedIn</label>
+                      <input 
+                        type="text" 
+                        value={formData.linkedin}
+                        onChange={(e) => handleFormDataChange('linkedin', e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <label className="block text-sm font-medium mb-1">Professional Summary</label>
+                    <textarea 
+                      value={formData.summary}
+                      onChange={(e) => handleFormDataChange('summary', e.target.value)}
+                      rows={3}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                    />
+                  </div>
+                </div>
+
+                {/* Education */}
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <h4 className="text-lg font-semibold">Education</h4>
+                    <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                      <i className="fas fa-plus mr-1"></i>Add Education
+                    </button>
+                  </div>
+                  {formData.education.map((edu, index) => (
+                    <div key={index} className="border border-gray-200 dark:border-gray-600 rounded-lg p-4 mb-4">
+                      <div className="grid grid-cols-2 gap-4 mb-3">
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Degree</label>
+                          <input 
+                            type="text" 
+                            value={edu.degree}
+                            onChange={(e) => handleEducationChange(index, 'degree', e.target.value)}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Year</label>
+                          <input 
+                            type="text" 
+                            value={edu.year}
+                            onChange={(e) => handleEducationChange(index, 'year', e.target.value)}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-1">Institution</label>
+                        <input 
+                          type="text" 
+                          value={edu.institution}
+                          onChange={(e) => handleEducationChange(index, 'institution', e.target.value)}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Experience */}
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <h4 className="text-lg font-semibold">Experience</h4>
+                    <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                      <i className="fas fa-plus mr-1"></i>Add Experience
+                    </button>
+                  </div>
+                  {formData.experience.map((exp, index) => (
+                    <div key={index} className="border border-gray-200 dark:border-gray-600 rounded-lg p-4 mb-4">
+                      <div className="grid grid-cols-2 gap-4 mb-3">
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Job Title</label>
+                          <input 
+                            type="text" 
+                            value={exp.title}
+                            onChange={(e) => handleExperienceChange(index, 'title', e.target.value)}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Company</label>
+                          <input 
+                            type="text" 
+                            value={exp.company}
+                            onChange={(e) => handleExperienceChange(index, 'company', e.target.value)}
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                          />
+                        </div>
+                      </div>
+                      <div className="mb-3">
+                        <label className="block text-sm font-medium mb-1">Period</label>
+                        <input 
+                          type="text" 
+                          value={exp.period}
+                          onChange={(e) => handleExperienceChange(index, 'period', e.target.value)}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-1">Description</label>
+                        <textarea 
+                          value={exp.description}
+                          onChange={(e) => handleExperienceChange(index, 'description', e.target.value)}
+                          rows={2}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Live Preview */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border-2 border-gray-200 dark:border-gray-700 overflow-y-auto">
+              <div className="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto" style={{ fontFamily: 'Arial, sans-serif' }}>
+                <div className="text-center mb-6">
+                  <h1 className="text-2xl font-bold text-gray-900 mb-2">{formData.name}</h1>
+                  <p className="text-sm text-gray-600">{formData.email}</p>
+                  <p className="text-sm text-gray-600">{formData.phone}</p>
+                  <p className="text-sm text-gray-600">{formData.linkedin}</p>
+                </div>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">PROFESSIONAL SUMMARY</h2>
+                  <p className="text-sm text-gray-700 leading-relaxed">{formData.summary}</p>
+                </div>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">PROFESSIONAL EXPERIENCE</h2>
+                  {formData.experience.map((exp, index) => (
+                    <div key={index} className="mb-4">
+                      <div className="flex justify-between items-start mb-1">
+                        <h3 className="font-semibold text-gray-900">{exp.title}</h3>
+                        <span className="text-sm text-gray-600">{exp.period}</span>
+                      </div>
+                      <p className="text-sm font-medium text-gray-700 mb-1">{exp.company}</p>
+                      <p className="text-sm text-gray-600">• {exp.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">EDUCATION</h2>
+                  {formData.education.map((edu, index) => (
+                    <div key={index} className="mb-3">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h3 className="font-semibold text-gray-900">{edu.degree}</h3>
+                          <p className="text-sm text-gray-700">{edu.institution}</p>
+                        </div>
+                        <span className="text-sm text-gray-600">{edu.year}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">CORE COMPETENCIES</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {formData.skills.map((skill, index) => (
+                      <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-center space-x-4 mt-6">
+                <button 
+                  onClick={downloadResume}
+                  className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+                >
+                  <i className="fas fa-download mr-2"></i>Download Resume
+                </button>
+                <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                  <i className="fas fa-share mr-2"></i>Share
+                </button>
+                <button 
+                  onClick={handleSeeJobMatches}
+                  className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                >
+                  <i className="fas fa-arrow-right mr-2"></i>See Job Matches
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+
       case 'extracted':
         return (
-          <div>
-            <div className="text-center mb-6">
-              <h3 className="text-xl font-semibold">Review Extracted Data</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">These details were extracted from your resume. You can edit if needed.</p>
-            </div>
-            
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* Left: Extracted Data Form */}
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 space-y-6">
+          <div className="grid lg:grid-cols-2 gap-8 h-full">
+            {/* Left: Extracted Data Form */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 space-y-6 overflow-y-auto">
+              <div className="text-center mb-4">
+                <h3 className="text-xl font-semibold">Review Extracted Data</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">These details were extracted from your resume. You can edit if needed.</p>
+              </div>
+              
+              <div className="space-y-6">
                 <h4 className="text-lg font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Personal Details</h4>
                 
                 <div className="grid grid-cols-2 gap-4">
@@ -157,7 +566,8 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
                     <label className="block text-sm font-medium mb-1">Name</label>
                     <input 
                       type="text" 
-                      defaultValue={mockUserData.name}
+                      value={formData.name}
+                      onChange={(e) => handleFormDataChange('name', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
                     />
                   </div>
@@ -165,7 +575,8 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
                     <label className="block text-sm font-medium mb-1">Email</label>
                     <input 
                       type="email" 
-                      defaultValue={mockUserData.email}
+                      value={formData.email}
+                      onChange={(e) => handleFormDataChange('email', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
                     />
                   </div>
@@ -297,77 +708,125 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
 
       case 'enhanced':
         return (
-          <div>
-            <h3 className="text-xl font-semibold mb-6 text-center">Resume Enhancement Complete!</h3>
-            
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* Before */}
-              <div>
-                <h4 className="text-lg font-medium mb-4 text-center">Before</h4>
-                <div className="bg-white border border-gray-300 rounded-lg p-6 shadow-lg a4-preview">
-                  <div className="text-center border-b border-gray-200 pb-4 mb-4">
-                    <h1 className="text-xl font-bold text-gray-900">{mockUserData.name}</h1>
-                    <p className="text-gray-600 text-sm">{mockUserData.email} | {mockUserData.phone}</p>
-                  </div>
-                  <div className="space-y-3 text-sm">
-                    <div>
-                      <h2 className="text-base font-semibold text-gray-900 mb-1">Experience</h2>
-                      <p className="text-gray-700">Technical Intern at Airports Authority of India</p>
-                    </div>
-                    <div>
-                      <h2 className="text-base font-semibold text-gray-900 mb-1">Education</h2>
-                      <p className="text-gray-700">B.Tech in ECE from GITAM</p>
-                    </div>
-                    <div>
-                      <h2 className="text-base font-semibold text-gray-900 mb-1">Skills</h2>
-                      <p className="text-gray-700">Data Analysis, Python, Excel</p>
-                    </div>
-                  </div>
+          <div className="grid lg:grid-cols-2 gap-8 h-full">
+            {/* Before */}
+            <div>
+              <h4 className="text-lg font-medium mb-4 text-center">Before</h4>
+              <div className="bg-white p-8 rounded-lg shadow-lg" style={{ fontFamily: 'Arial, sans-serif' }}>
+                <div className="text-center mb-6">
+                  <h1 className="text-2xl font-bold text-gray-900 mb-2">{formData.name}</h1>
+                  <p className="text-sm text-gray-600">{formData.email}</p>
+                  <p className="text-sm text-gray-600">{formData.phone}</p>
+                  <p className="text-sm text-gray-600">{formData.linkedin}</p>
                 </div>
-              </div>
-              
-              {/* After */}
-              <div>
-                <h4 className="text-lg font-medium mb-4 text-center">After</h4>
-                <div className="bg-white border border-gray-300 rounded-lg p-6 shadow-lg a4-preview">
-                  <div className="text-center border-b-2 border-blue-600 pb-4 mb-4">
-                    <h1 className="text-2xl font-bold text-gray-900">{mockUserData.name}</h1>
-                    <p className="text-blue-600 font-medium">Electronics & Communication Engineering Graduate</p>
-                    <div className="flex justify-center space-x-4 text-sm text-gray-600 mt-2">
-                      <span>📧 {mockUserData.email}</span>
-                      <span>📱 {mockUserData.phone}</span>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">PROFESSIONAL SUMMARY</h2>
+                  <p className="text-sm text-gray-700 leading-relaxed">{formData.summary}</p>
+                </div>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">PROFESSIONAL EXPERIENCE</h2>
+                  {formData.experience.map((exp, index) => (
+                    <div key={index} className="mb-4">
+                      <div className="flex justify-between items-start mb-1">
+                        <h3 className="font-semibold text-gray-900">{exp.title}</h3>
+                        <span className="text-sm text-gray-600">{exp.period}</span>
+                      </div>
+                      <p className="text-sm font-medium text-gray-700 mb-1">{exp.company}</p>
+                      <p className="text-sm text-gray-600">• {exp.description}</p>
                     </div>
-                  </div>
-                  
-                  <div className="space-y-4 text-sm">
-                    <div>
-                      <h2 className="text-base font-semibold text-blue-600 border-l-4 border-blue-600 pl-2 mb-2">PROFESSIONAL SUMMARY</h2>
-                      <p className="text-gray-700 leading-relaxed">
-                        Results-driven Electronics & Communication Engineering graduate with hands-on experience in airport systems and technical operations. 
-                        Proven track record in data analysis, process optimization, and cross-functional collaboration through leadership roles.
-                      </p>
-                    </div>
-                    
-                    <div>
-                      <h2 className="text-base font-semibold text-blue-600 border-l-4 border-blue-600 pl-2 mb-2">CORE COMPETENCIES</h2>
-                      <div className="grid grid-cols-2 gap-1 text-xs">
+                  ))}
+                </div>
+
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">EDUCATION</h2>
+                  {formData.education.map((edu, index) => (
+                    <div key={index} className="mb-3">
+                      <div className="flex justify-between items-start">
                         <div>
-                          <p className="font-medium text-gray-800">Technical:</p>
-                          <p className="text-gray-700">Python, SQL, Data Analysis</p>
+                          <h3 className="font-semibold text-gray-900">{edu.degree}</h3>
+                          <p className="text-sm text-gray-700">{edu.institution}</p>
                         </div>
-                        <div>
-                          <p className="font-medium text-gray-800">Business:</p>
-                          <p className="text-gray-700">Excel, PowerPoint, Leadership</p>
-                        </div>
+                        <span className="text-sm text-gray-600">{edu.year}</span>
                       </div>
                     </div>
+                  ))}
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-300 pb-1 mb-3">CORE COMPETENCIES</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {formData.skills.map((skill, index) => (
+                      <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">{skill}</span>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* After - Enhanced Format */}
+            <div>
+              <h4 className="text-lg font-medium mb-4 text-center">After</h4>
+              <div className="bg-white p-8 rounded-lg shadow-lg" style={{ fontFamily: 'Arial, sans-serif', fontSize: '12px', lineHeight: '1.4' }}>
+                {/* Header */}
+                <div className="text-center mb-4">
+                  <h1 className="text-xl font-bold text-black uppercase tracking-wide">{formData.name}</h1>
+                  <p className="text-xs text-black mt-1">{formData.linkedin}</p>
+                  <p className="text-xs text-black">email: {formData.email}</p>
+                  <p className="text-xs text-black">PHONE: {formData.phone}</p>
+                </div>
+
+                <hr className="border-black mb-4" />
+
+                {/* Education */}
+                <div className="mb-4">
+                  <h2 className="text-sm font-bold text-black uppercase mb-2">EDUCATION</h2>
+                  {formData.education.map((edu, index) => (
+                    <div key={index} className="mb-3">
+                      <div className="flex justify-between">
+                        <div>
+                          <p className="text-xs text-black">{edu.institution}</p>
+                          <p className="text-xs text-black">{edu.degree}</p>
+                        </div>
+                        <p className="text-xs text-black">{edu.year}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <hr className="border-black mb-4" />
+
+                {/* Experience */}
+                <div className="mb-4">
+                  <h2 className="text-sm font-bold text-black uppercase mb-2">EXPERIENCE</h2>
+                  {formData.experience.map((exp, index) => (
+                    <div key={index} className="mb-3">
+                      <div className="flex justify-between mb-1">
+                        <p className="text-xs font-bold text-black uppercase">{exp.company}</p>
+                        <p className="text-xs text-black">{exp.period}</p>
+                      </div>
+                      <p className="text-xs text-black mb-1">{exp.title}</p>
+                      <p className="text-xs text-black">- {exp.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <hr className="border-black mb-4" />
+
+                {/* Skills */}
+                <div>
+                  <h2 className="text-sm font-bold text-black uppercase mb-2">SKILLS</h2>
+                  <p className="text-xs text-black">{formData.skills.join(', ')}</p>
+                </div>
+              </div>
+            </div>
             
-            <div className="flex justify-center space-x-4 mt-8">
-              <button className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium">
+            <div className="col-span-2 flex justify-center space-x-4 mt-6">
+              <button 
+                onClick={downloadResume}
+                className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+              >
                 <i className="fas fa-download mr-2"></i>Download Resume
               </button>
               <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
@@ -422,7 +881,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
               <div className="flex-1 p-4 overflow-y-auto scrollbar-thin space-y-4">
                 {/* Welcome Message */}
                 <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
-                  <p className="text-sm">Welcome! I'm here to help you build an amazing resume. Choose one of the options below to get started:</p>
+                  <p className="text-sm">Welcome! I'm here to help you build an amazing resume. Choose one of the options in the preview screen to get started.</p>
                 </div>
                 
                 {/* Options */}

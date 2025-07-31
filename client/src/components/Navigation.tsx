@@ -47,17 +47,6 @@ export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
               </span>
             </div>
 
-            {/* Back Button */}
-            {currentPage !== 'home' && (
-              <button
-                onClick={handleBack}
-                className="flex items-center space-x-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-              >
-                <i className="fas fa-arrow-left"></i>
-                <span>Back</span>
-              </button>
-            )}
-
             {/* Navigation Items */}
             <div className="flex items-center space-x-4">
               {currentPage === 'home' && (
@@ -67,6 +56,17 @@ export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
                 >
                   <i className="fas fa-rocket"></i>
                   <span>Get Started</span>
+                </button>
+              )}
+              
+              {/* Back Button */}
+              {currentPage !== 'home' && (
+                <button
+                  onClick={handleBack}
+                  className="flex items-center space-x-2 px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+                >
+                  <i className="fas fa-arrow-left"></i>
+                  <span>Back</span>
                 </button>
               )}
               
