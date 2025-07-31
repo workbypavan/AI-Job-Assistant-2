@@ -11,7 +11,10 @@ export const AcademyPage = ({ onNavigate }: AcademyPageProps) => {
       icon: 'fas fa-file-alt',
       gradient: 'from-blue-500 to-blue-600',
       status: 'active',
-      onClick: () => onNavigate('resumeBuilder')
+      onClick: () => {
+        console.log('Resume Builder clicked');
+        onNavigate('resumeBuilder');
+      }
     },
     {
       id: 'jobMatching',
@@ -73,11 +76,11 @@ export const AcademyPage = ({ onNavigate }: AcademyPageProps) => {
           <h2 className="text-xl font-semibold mb-6">Job Assistant Agents</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {agentCards.map((agent) => (
-              <div key={agent.id} className="cursor-pointer group" onClick={agent.onClick}>
+              <div key={agent.id} className="cursor-pointer group relative" onClick={agent.status === 'active' ? agent.onClick : undefined}>
                 <div className={`bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 ${
                   agent.status === 'active' 
-                    ? 'border-2 border-blue-300 dark:border-blue-600' 
-                    : 'border border-gray-200 dark:border-gray-700 opacity-60 filter blur-sm'
+                    ? 'border-2 border-blue-300 dark:border-blue-600 hover:scale-105' 
+                    : 'border border-gray-200 dark:border-gray-700 opacity-60'
                 }`}>
                   <div className={`w-16 h-16 bg-gradient-to-br ${agent.gradient} rounded-xl flex items-center justify-center mb-4 relative ${
                     agent.status === 'active' ? '' : 'bg-gray-400'
@@ -96,6 +99,13 @@ export const AcademyPage = ({ onNavigate }: AcademyPageProps) => {
                   }`}>
                     {agent.status === 'active' ? 'Active' : '🔒 Locked'}
                   </div>
+                  
+                  {agent.status === 'active' && (
+                    <button className="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2">
+                      <i className="fas fa-arrow-right"></i>
+                      <span>Start</span>
+                    </button>
+                  )}
                 </div>
                 
                 {agent.status === 'locked' && (
