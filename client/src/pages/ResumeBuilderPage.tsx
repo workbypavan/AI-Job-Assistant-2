@@ -13,6 +13,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
   const [chatInput, setChatInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [loadingConfig, setLoadingConfig] = useState({ title: '', message: '' });
+  const [isChatMinimized, setIsChatMinimized] = useState(false);
 
   const handleOptionSelect = (option: 'scratch' | 'upload' | 'jd') => {
     addMessage(`Selected: ${option === 'scratch' ? 'Start from Scratch' : option === 'upload' ? 'Upload and Enhance' : 'JD-based Resume'}`, true);
@@ -399,94 +400,117 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     <>
       <div className="flex h-screen pt-16">
         {/* Chat Panel */}
-        <div className="w-1/3 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h2 className="text-xl font-semibold">Resume Builder</h2>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Let's build your perfect resume</p>
-          </div>
-          
-          <div className="flex-1 p-4 overflow-y-auto scrollbar-thin space-y-4">
-            {/* Welcome Message */}
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
-              <p className="text-sm">Welcome! I'm here to help you build an amazing resume. Choose one of the options below to get started:</p>
-            </div>
-            
-            {/* Options */}
-            <div className="space-y-2">
-              <button 
-                onClick={() => handleOptionSelect('scratch')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-              >
-                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mt-1">
-                  <i className="fas fa-edit text-blue-600 dark:text-blue-400 text-sm"></i>
-                </div>
-                <div>
-                  <div className="font-medium">1. Start from Scratch</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
-                </div>
-              </button>
-              
-              <button 
-                onClick={() => handleOptionSelect('upload')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-              >
-                <div className="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mt-1">
-                  <i className="fas fa-upload text-green-600 dark:text-green-400 text-sm"></i>
-                </div>
-                <div>
-                  <div className="font-medium">2. Upload and Enhance Existing Resume</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
-                </div>
-              </button>
-              
-              <button 
-                onClick={() => handleOptionSelect('jd')}
-                className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
-              >
-                <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mt-1">
-                  <i className="fas fa-bullseye text-purple-600 dark:text-purple-400 text-sm"></i>
-                </div>
-                <div>
-                  <div className="font-medium">3. JD-based Resume Builder</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
-                </div>
-              </button>
-            </div>
-
-            {/* Chat Messages */}
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`rounded-lg p-3 ${
-                  message.isUser
-                    ? 'bg-gray-100 dark:bg-gray-700 ml-8'
-                    : 'bg-blue-50 dark:bg-blue-900/20'
-                }`}
-              >
-                <p className="text-sm">{message.content}</p>
+        <div className={`${isChatMinimized ? 'w-16' : 'w-1/3'} bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col transition-all duration-300`}>
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            {!isChatMinimized && (
+              <div>
+                <h2 className="text-xl font-semibold">Resume Builder</h2>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">Let's build your perfect resume</p>
               </div>
-            ))}
+            )}
+            <button
+              onClick={() => setIsChatMinimized(!isChatMinimized)}
+              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              title={isChatMinimized ? 'Expand chat' : 'Minimize chat'}
+            >
+              <i className={`fas ${isChatMinimized ? 'fa-expand' : 'fa-compress'}`}></i>
+            </button>
           </div>
           
-          {/* Chat Input */}
-          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex space-x-2">
-              <input
-                type="text"
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-                placeholder="Type your message..."
-                className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-              <button
-                onClick={sendMessage}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                <i className="fas fa-paper-plane"></i>
-              </button>
+          {!isChatMinimized && (
+            <>
+              <div className="flex-1 p-4 overflow-y-auto scrollbar-thin space-y-4">
+                {/* Welcome Message */}
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+                  <p className="text-sm">Welcome! I'm here to help you build an amazing resume. Choose one of the options below to get started:</p>
+                </div>
+                
+                {/* Options */}
+                <div className="space-y-2">
+                  <button 
+                    onClick={() => handleOptionSelect('scratch')}
+                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
+                  >
+                    <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mt-1">
+                      <i className="fas fa-edit text-blue-600 dark:text-blue-400 text-sm"></i>
+                    </div>
+                    <div>
+                      <div className="font-medium">1. Start from Scratch</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Build your resume step by step</div>
+                    </div>
+                  </button>
+                  
+                  <button 
+                    onClick={() => handleOptionSelect('upload')}
+                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
+                  >
+                    <div className="w-8 h-8 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mt-1">
+                      <i className="fas fa-upload text-green-600 dark:text-green-400 text-sm"></i>
+                    </div>
+                    <div>
+                      <div className="font-medium">2. Upload and Enhance Existing Resume</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Improve your current resume</div>
+                    </div>
+                  </button>
+                  
+                  <button 
+                    onClick={() => handleOptionSelect('jd')}
+                    className="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors flex items-start space-x-3"
+                  >
+                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mt-1">
+                      <i className="fas fa-bullseye text-purple-600 dark:text-purple-400 text-sm"></i>
+                    </div>
+                    <div>
+                      <div className="font-medium">3. JD-based Resume Builder</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Tailor your resume for a specific job</div>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Chat Messages */}
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`rounded-lg p-3 ${
+                      message.isUser
+                        ? 'bg-gray-100 dark:bg-gray-700 ml-8'
+                        : 'bg-blue-50 dark:bg-blue-900/20'
+                    }`}
+                  >
+                    <p className="text-sm">{message.content}</p>
+                  </div>
+                ))}
+              </div>
+              
+              {/* Chat Input */}
+              <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+                    placeholder="Type your message..."
+                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <button
+                    onClick={sendMessage}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  >
+                    <i className="fas fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+          
+          {isChatMinimized && (
+            <div className="flex-1 flex items-center justify-center">
+              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+                <i className="fas fa-comments text-blue-600 dark:text-blue-400 text-xl"></i>
+              </div>
             </div>
-          </div>
+          )}
         </div>
         
         {/* Preview Panel */}

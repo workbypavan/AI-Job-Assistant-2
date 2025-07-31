@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ProfileSidebar } from './ProfileSidebar';
+import { LoginModal } from './LoginModal';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavigationProps {
   currentPage: string;
@@ -8,17 +10,26 @@ interface NavigationProps {
 
 export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const handleBack = () => {
     if (currentPage === 'resumeBuilder' || currentPage === 'jobMatching' || currentPage === 'mockInterview') {
       onNavigate('academy');
     } else if (currentPage === 'academy') {
+      onNavigate('choice');
+    } else if (currentPage === 'choice') {
       onNavigate('home');
     }
   };
 
   const handleGetStarted = () => {
-    onNavigate('academy');
+    setShowLoginModal(true);
+  };
+
+  const handleLogin = (email: string, password: string) => {
+    // Accept any credentials for now
+    setShowLoginModal(false);
+    onNavigate('choice');
   };
 
   return (
@@ -48,32 +59,19 @@ export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
             )}
 
             {/* Navigation Items */}
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-4">
               {currentPage === 'home' && (
-                <>
-                  <button
-                    onClick={handleGetStarted}
-                    className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
-                  >
-                    <i className="fas fa-rocket"></i>
-                    <span>Get Started</span>
-                  </button>
-                  <button 
-                    onClick={() => onNavigate('academy')}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium flex items-center space-x-2"
-                  >
-                    <i className="fas fa-sign-in-alt"></i>
-                    <span>Login</span>
-                  </button>
-                  <button 
-                    onClick={() => onNavigate('academy')}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium flex items-center space-x-2"
-                  >
-                    <i className="fas fa-user-plus"></i>
-                    <span>Sign Up</span>
-                  </button>
-                </>
+                <button
+                  onClick={handleGetStarted}
+                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium flex items-center space-x-2"
+                >
+                  <i className="fas fa-rocket"></i>
+                  <span>Get Started</span>
+                </button>
               )}
+              
+              {/* Theme Toggle */}
+              <ThemeToggle />
               
               {/* Profile Icon */}
               <button
@@ -90,6 +88,12 @@ export const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
       <ProfileSidebar 
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
+      />
+      
+      <LoginModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+        onLogin={handleLogin}
       />
     </>
   );

@@ -3,6 +3,7 @@ import { useChat } from '../hooks/useChat';
 
 export const ChatBubble = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
   const { messages, addMessage } = useChat();
   const [input, setInput] = useState('');
 
@@ -44,52 +45,66 @@ export const ChatBubble = () => {
           <div className="bg-blue-600 text-white p-4 rounded-t-xl">
             <div className="flex justify-between items-center">
               <h3 className="font-semibold">AI Assistant</h3>
-              <button 
-                onClick={() => setIsOpen(false)}
-                className="text-white hover:text-gray-200 transition-colors"
-              >
-                <i className="fas fa-times"></i>
-              </button>
-            </div>
-          </div>
-          
-          <div className="p-4 h-64 overflow-y-auto scrollbar-thin space-y-3">
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
-              <p className="text-sm">Hi! How can I help you today?</p>
-            </div>
-            
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`rounded-lg p-3 ${
-                  message.isUser
-                    ? 'bg-gray-100 dark:bg-gray-700 ml-8'
-                    : 'bg-blue-50 dark:bg-blue-900/20'
-                }`}
-              >
-                <p className="text-sm">{message.content}</p>
+              <div className="flex items-center space-x-2">
+                <button 
+                  onClick={() => setIsMinimized(!isMinimized)}
+                  className="text-white hover:text-gray-200 transition-colors"
+                  title={isMinimized ? 'Maximize' : 'Minimize'}
+                >
+                  <i className={`fas ${isMinimized ? 'fa-window-maximize' : 'fa-window-minimize'}`}></i>
+                </button>
+                <button 
+                  onClick={() => setIsOpen(false)}
+                  className="text-white hover:text-gray-200 transition-colors"
+                  title="Close"
+                >
+                  <i className="fas fa-times"></i>
+                </button>
               </div>
-            ))}
-          </div>
-          
-          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex space-x-2">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                placeholder="Type your message..."
-                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-              />
-              <button
-                onClick={handleSend}
-                className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                <i className="fas fa-paper-plane text-sm"></i>
-              </button>
             </div>
           </div>
+          
+          {!isMinimized && (
+            <>
+              <div className="p-4 h-64 overflow-y-auto scrollbar-thin space-y-3">
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
+                  <p className="text-sm">Hi! How can I help you today?</p>
+                </div>
+                
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`rounded-lg p-3 ${
+                      message.isUser
+                        ? 'bg-gray-100 dark:bg-gray-700 ml-8'
+                        : 'bg-blue-50 dark:bg-blue-900/20'
+                    }`}
+                  >
+                    <p className="text-sm">{message.content}</p>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                    placeholder="Type your message..."
+                    className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                  />
+                  <button
+                    onClick={handleSend}
+                    className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  >
+                    <i className="fas fa-paper-plane text-sm"></i>
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       )}
     </>

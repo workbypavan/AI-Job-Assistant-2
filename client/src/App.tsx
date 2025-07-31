@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { Navigation } from './components/Navigation';
 import { ChatBubble } from './components/ChatBubble';
 import { HomePage } from './pages/HomePage';
+import { ChoicePage } from './pages/ChoicePage';
 import { AcademyPage } from './pages/AcademyPage';
 import { ResumeBuilderPage } from './pages/ResumeBuilderPage';
 import { JobMatchingPage } from './pages/JobMatchingPage';
 import { MockInterviewPage } from './pages/MockInterviewPage';
 
-type PageType = 'home' | 'academy' | 'resumeBuilder' | 'jobMatching' | 'mockInterview';
+type PageType = 'home' | 'choice' | 'academy' | 'resumeBuilder' | 'jobMatching' | 'mockInterview';
 
 function App() {
   const [currentPage, setCurrentPage] = useState<PageType>('home');
@@ -18,6 +19,8 @@ function App() {
 
   const renderCurrentPage = () => {
     switch (currentPage) {
+      case 'choice':
+        return <ChoicePage onNavigate={handleNavigate} userName="pavan" />;
       case 'academy':
         return <AcademyPage onNavigate={handleNavigate} />;
       case 'resumeBuilder':

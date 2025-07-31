@@ -22,8 +22,8 @@ export const ProfileSidebar = ({ isOpen, onClose }: ProfileSidebarProps) => {
 
       {/* Sidebar */}
       <div 
-        className={`fixed top-0 left-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform transition-transform duration-300 z-50 border-r border-gray-200 dark:border-gray-700 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 right-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform transition-transform duration-300 z-50 border-l border-gray-200 dark:border-gray-700 ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="p-6">
