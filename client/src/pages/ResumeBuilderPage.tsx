@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useChat } from '../hooks/useChat';
 import { mockUserData } from '../lib/mockData';
 import { LoadingOverlay } from '../components/LoadingOverlay';
@@ -67,6 +67,19 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     
     setTimeout(() => addMessage(responseText), 500);
   };
+
+  // Handle URL parameters for direct navigation
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const option = urlParams.get('option');
+    if (option === 'scratch') {
+      handleOptionSelect('scratch');
+    } else if (option === 'upload') {
+      handleOptionSelect('upload');
+    } else if (option === 'jd') {
+      handleOptionSelect('jd');
+    }
+  }, []);
 
   const loadUserData = () => {
     // Load the real user data from the attached file
@@ -180,7 +193,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
         loadUserData(); // Load the real user data
         setCurrentView('extracted');
         addMessage('✅ Resume uploaded and parsed successfully! Review the extracted data and make any edits needed.');
-      }, 3000);
+      }, 4000);
     }
   };
 
@@ -195,7 +208,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
       setIsLoading(false);
       setCurrentView('enhanced');
       addMessage('🎉 Your resume has been enhanced! Check out the before and after comparison.');
-    }, 3000);
+    }, 4500);
   };
 
   const handleSeeJobMatches = () => {
@@ -208,7 +221,7 @@ export const ResumeBuilderPage = ({ onNavigate }: ResumeBuilderPageProps) => {
     setTimeout(() => {
       setIsLoading(false);
       onNavigate('jobMatching');
-    }, 2000);
+    }, 3000);
   };
 
   const sendMessage = () => {

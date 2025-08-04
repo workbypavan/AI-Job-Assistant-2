@@ -1,0 +1,70 @@
+Functional Logic Changes (Chat Input Based Redirection)
+Resume Handling via Chat Input
+
+If a user types "I don’t have a resume", "no resume", or similar phrases in any chat input field (including the home screen), the system should automatically open the 'Start from Scratch' option on the preview screen.
+
+If the user types phrases like "have a resume", "need to update my resume", or "enhance my resume", the system should redirect to the ‘Upload and Enhance Existing Resume’ option.
+
+If the user mentions "update resume with JD", "job description", or similar, it should redirect to the ‘JD-based Resume Builder’ option.
+
+⏳ UX Improvement
+Increase Loading Duration
+
+Slightly increase the loading duration between page transitions to create a more realistic and smoother user experience.
+
+🖼️ UI Layout Adjustment
+Enhancement + Live Preview Side-by-Side
+
+In the screenshot you mentioned, the edited data preview page appears below the enhancement options. Please modify this to place the edited review page beside the enhancement section.
+
+This allows the user to instantly view live updates to their resume while editing, instead of needing to scroll.
+
+💼 Job Match Experience Update
+Expanded Job Details and Intelligent Filtering
+
+When a user clicks "See Job Matches", and then clicks “View Details” next to a job, a dedicated detailed view should open, displaying:
+
+Full Job Description
+
+Location
+
+Other metadata
+
+An Apply button
+
+When the user clicks Apply on this detailed view:
+
+The chatbox should suggest "Try Mock Interview" (same behavior as the quick apply).
+
+If the user has selected any options in the Filter tab, try to match and display jobs based on those filters by matching keywords (e.g., if "Hyderabad" is selected, prioritize jobs with Hyderabad in the location).
+
+After applying (via View Details or Quick Apply), the system should always trigger the "Try Mock Interview" suggestion in the chat.
+
+🧪 Mock Interview Flow Update
+Improved Layout & Behavior of the Mock Interview Module
+
+After clicking "Try Mock Interview", the mock interview setup panel should appear centered on the preview screen.
+
+Upon clicking "Let’s Start", and after submitting the first answer:
+
+When starting Hands-Free Mode, show:
+
+The Live Transcript
+
+The first question and answer in the preview
+
+For the second question, do not show only in the chat—instead:
+
+Display it just after the first one in the preview
+
+Show a new Live Transcript for this second answer too.
+
+After clicking “End Interview”, display:
+
+Feedback score (above 80),
+
+Detailed feedback including the second question and answer
+
+When the user clicks "Continue to Summary", enlarge the summary page slightly to better accommodate final results.
+
+If the user types "Want to practice another mock interview" in the chat box, redirect them to the initial setup page of the Mock Interview Module.

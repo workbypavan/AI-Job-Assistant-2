@@ -18,7 +18,33 @@ export const ChatBubble = () => {
     
     // Simulate AI response
     setTimeout(() => {
-      if (userInput.includes('resume') || userInput.includes('cv')) {
+      if (userInput.includes("don't have") && userInput.includes('resume') || 
+          userInput.includes('no resume') || 
+          userInput.includes('create resume') ||
+          userInput.includes('start from scratch')) {
+        addMessage("I'll redirect you to the Resume Builder to start creating your resume from scratch!");
+        setTimeout(() => {
+          setLocation('/resume-builder?option=scratch');
+          setIsOpen(false);
+        }, 1500);
+      } else if (userInput.includes('have a resume') || 
+                 userInput.includes('update my resume') ||
+                 userInput.includes('enhance my resume') ||
+                 userInput.includes('improve resume')) {
+        addMessage("I'll redirect you to the Resume Builder to upload and enhance your existing resume!");
+        setTimeout(() => {
+          setLocation('/resume-builder?option=upload');
+          setIsOpen(false);
+        }, 1500);
+      } else if (userInput.includes('job description') ||
+                 userInput.includes('update resume with jd') ||
+                 userInput.includes('tailor resume')) {
+        addMessage("I'll redirect you to the Resume Builder to create a JD-based resume!");
+        setTimeout(() => {
+          setLocation('/resume-builder?option=jd');
+          setIsOpen(false);
+        }, 1500);
+      } else if (userInput.includes('resume') || userInput.includes('cv')) {
         addMessage("I'll redirect you to our Resume Builder where you can create, upload, or enhance your resume!");
         setTimeout(() => {
           setLocation('/resume-builder');
